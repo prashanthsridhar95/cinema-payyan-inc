@@ -8,6 +8,9 @@ permissions:
   contents: read
   pages: write
   id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,11 +24,12 @@ jobs:
         with:
           node-version: 20
       - name: Install
-        run: npm install
+        run: npm ci
       - name: Build
         run: npm run build
-      - name: Include custom domain
+      - name: SPA fallback and custom domain
         run: |
+          cp dist/index.html dist/404.html
           if [ -f CNAME ]; then
             cp CNAME dist/CNAME
           fi
