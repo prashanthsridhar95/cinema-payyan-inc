@@ -8,8 +8,10 @@ import {
   useAnimationFrame,
 } from 'framer-motion';
 import { Images } from './assets/assets';
+import CampaignPortfolio from './CampaignPortfolio';
 
 const projects = [
+  { id: 0,  img: Images.RamayanaPoster, title: "RAMAYANA"          },
   { id: 1,  img: Images.mahaveeran,    title: "MAAVEERAN"          },
   { id: 2,  img: Images.chitha,        title: "CHITHA"             },
   { id: 3,  img: Images.coustdy,       title: "CUSTODY"            },
@@ -437,6 +439,8 @@ const Work: React.FC = () => {
           </div>
           <span className="cp-hint-text">CINEMATIC VIEW&nbsp;•&nbsp;DRAG TO SHIFT</span>
         </div>
+
+        <CampaignPortfolio />
 
       </section>
     </>

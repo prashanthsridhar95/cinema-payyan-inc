@@ -1,4 +1,5 @@
-import{_ as e,b as t,t as n,v as r}from"./proxy-CdVpldvJ.js";import{a as i,o as a,s as o}from"./index-C6ig0Hsf.js";import{t as s}from"./LazyVideo-C9zDnVqP.js";var c=t(r(),1),l=e(),u=`https://www.instagram.com/reel/DJTP1Aiz1ps/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==`,d=()=>{let e=[a.ComicPag0,a.ComicPag1,a.ComicPag2,a.ComicPag3,a.ComicPag4,a.ComicPag5,a.ComicPag6,a.ComicPag7],[t,r]=(0,c.useState)(0),[d,f]=(0,c.useState)(!1),p=(0,c.useRef)(null),m=n=>{let i=t+n;i>=0&&i<e.length&&r(i)};return(0,l.jsxs)(l.Fragment,{children:[(0,l.jsx)(`style`,{children:`
+/* Shared styles for the Inkblood & Shadows design language (ibs-*). */
+export const IBS_CSS = `
 
         /* ═══════════════════════════════════════
            COMIC SECTION
@@ -481,6 +482,65 @@ import{_ as e,b as t,t as n,v as r}from"./proxy-CdVpldvJ.js";import{a as i,o as 
         .ibs-sh-video-card:hover .ibs-sh-scan { transform: scaleX(1); }
 
         /* ══════════════════════════════════════
+           INJI VELLAM (promotional partner)
+        ══════════════════════════════════════ */
+        .ibs-iv-block { margin-bottom: clamp(90px, 12vw, 140px); }
+        .ibs-iv-video { aspect-ratio: 16/9 !important; }
+        .ibs-iv-video iframe {
+          position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;
+        }
+        .ibs-iv-play {
+          position: absolute; inset: 0; width: 100%; height: 100%;
+          padding: 0; border: 0; background: none; cursor: pointer; display: block;
+        }
+        .ibs-iv-play .ibs-bts-img { object-position: center; }
+        .ibs-iv-play-btn {
+          position: absolute; top: 50%; left: 50%; z-index: 5;
+          transform: translate(-50%, -50%);
+          width: clamp(58px, 8vw, 84px); height: clamp(58px, 8vw, 84px);
+          border-radius: 50%;
+          background: rgba(14,10,4,0.72); backdrop-filter: blur(8px);
+          border: 1px solid rgba(253,224,71,0.6);
+          display: flex; align-items: center; justify-content: center;
+          transition: background 0.35s, transform 0.35s, border-color 0.35s;
+        }
+        .ibs-iv-play-btn svg { width: 34%; height: 34%; margin-left: 6%; fill: #fde047; transition: fill 0.35s; }
+        .ibs-iv-play:hover .ibs-iv-play-btn,
+        .ibs-iv-play:focus-visible .ibs-iv-play-btn {
+          background: #fde047; border-color: #fde047; transform: translate(-50%, -50%) scale(1.08);
+        }
+        .ibs-iv-play:hover .ibs-iv-play-btn svg,
+        .ibs-iv-play:focus-visible .ibs-iv-play-btn svg { fill: #000; }
+        .ibs-iv-play-label {
+          position: absolute; left: 50%; bottom: clamp(16px, 4%, 28px); z-index: 5;
+          transform: translateX(-50%);
+          font-family: 'Inter', sans-serif; font-size: clamp(0.5rem, 1.2vw, 0.62rem);
+          font-weight: 600; letter-spacing: 4px; text-transform: uppercase;
+          color: rgba(255,255,255,0.85); white-space: nowrap;
+        }
+        .ibs-iv-sheet { background: #0a0702; }
+        .ibs-iv-sheet .ibs-comic-sheet-img { object-fit: cover; }
+        .ibs-iv-title { font-size: clamp(2rem, 3.8vw, 3.4rem); }
+        .ibs-iv-meta {
+          font-family: 'Inter', sans-serif; font-size: clamp(0.5rem, 1.1vw, 0.6rem);
+          font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+          color: rgba(255,255,255,0.38); line-height: 1.9; margin: 0 0 24px;
+        }
+        .ibs-iv-meta b { color: #32c5f4; font-weight: 600; }
+        .ibs-iv-divider {
+          display: flex; align-items: center; gap: 14px;
+          margin: 0 auto clamp(56px, 8vw, 90px); max-width: 520px;
+        }
+        .ibs-iv-divider span {
+          font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 4px;
+          color: rgba(253,224,71,0.45); white-space: nowrap;
+        }
+        .ibs-iv-divider::before, .ibs-iv-divider::after {
+          content: ''; flex: 1; height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(253,224,71,0.18), transparent);
+        }
+
+        /* ══════════════════════════════════════
            RESPONSIVE
         ══════════════════════════════════════ */
         @media (max-width: 900px) {
@@ -505,4 +565,4 @@ import{_ as e,b as t,t as n,v as r}from"./proxy-CdVpldvJ.js";import{a as i,o as 
           .ibs-sh-story      { padding: 18px 14px; }
           .ibs-cta-video-preview { width: 140px; bottom: calc(100% + 6px); }
         }
-      `}),(0,l.jsxs)(`section`,{className:`ibs-comic-section`,children:[(0,l.jsx)(`div`,{className:`ibs-comic-ambient`}),(0,l.jsx)(`div`,{className:`ibs-comic-cool-accent`}),(0,l.jsxs)(`div`,{className:`ibs-comic-inner`,children:[(0,l.jsxs)(`header`,{className:`ibs-comic-header`,children:[(0,l.jsxs)(`div`,{className:`ibs-comic-pre`,children:[(0,l.jsx)(`div`,{className:`ibs-comic-pre-line`}),(0,l.jsx)(`span`,{className:`ibs-comic-pre-text`,children:`CINEMAPAYYAN ORIGINALS`}),(0,l.jsx)(`div`,{className:`ibs-comic-pre-line`})]}),(0,l.jsxs)(n.h1,{className:`ibs-comic-title`,initial:{opacity:0,y:-20},whileInView:{opacity:1,y:0},viewport:{once:!0},children:[`RETRO `,(0,l.jsx)(`span`,{className:`ibs-comic-title-cyan`,children:`BTS`}),` `,(0,l.jsx)(`span`,{className:`ibs-comic-title-yellow`,children:`COMIC`})]}),(0,l.jsx)(`div`,{className:`ibs-comic-rule`})]}),(0,l.jsx)(`div`,{className:`ibs-bts-wrap`,children:(0,l.jsxs)(`div`,{className:`ibs-bts-container`,children:[(0,l.jsxs)(`div`,{className:`ibs-bts-badge`,children:[(0,l.jsx)(`div`,{className:`ibs-bts-badge-dot`}),(0,l.jsx)(`span`,{children:`BEHIND THE SCENES`})]}),(0,l.jsxs)(`div`,{className:`ibs-bts-img-wrap`,children:[(0,l.jsx)(`img`,{loading:`lazy`,decoding:`async`,src:a.ComicCOverimg,alt:`BTS`,className:`ibs-bts-img`}),(0,l.jsx)(`div`,{className:`ibs-bts-vignette`})]}),(0,l.jsx)(`div`,{className:`ibs-bts-corner ibs-bts-corner-tl`}),(0,l.jsx)(`div`,{className:`ibs-bts-corner ibs-bts-corner-br`})]})}),(0,l.jsxs)(`div`,{className:`ibs-comic-grid`,children:[(0,l.jsxs)(`div`,{className:`ibs-book-wrap`,children:[(0,l.jsx)(i,{mode:`wait`,children:(0,l.jsxs)(n.div,{className:`ibs-comic-sheet`,initial:{opacity:0,scale:.98},animate:{opacity:1,scale:1},exit:{opacity:0,scale:1.02},transition:{duration:.25},children:[(0,l.jsx)(`img`,{loading:`lazy`,decoding:`async`,src:e[t],alt:`Comic Page`,className:`ibs-comic-sheet-img`}),(0,l.jsxs)(`div`,{className:`ibs-issue-tag`,children:[`ISSUE.`,t+1]})]},t)}),(0,l.jsxs)(`div`,{className:`ibs-nav-bar`,children:[(0,l.jsx)(`button`,{className:`ibs-nav-btn`,onClick:()=>m(-1),disabled:t===0,children:(0,l.jsx)(`span`,{children:`PREV`})}),(0,l.jsx)(`div`,{className:`ibs-dots-row`,children:e.map((e,n)=>(0,l.jsx)(`span`,{className:`ibs-dot${n===t?` active`:``}`},n))}),(0,l.jsx)(`button`,{className:`ibs-nav-btn`,onClick:()=>m(1),disabled:t===e.length-1,children:(0,l.jsx)(`span`,{children:`NEXT`})})]})]}),(0,l.jsxs)(`aside`,{className:`ibs-vision-card`,children:[(0,l.jsxs)(`div`,{className:`ibs-vision-pre`,children:[(0,l.jsx)(`div`,{className:`ibs-vision-pre-line`}),(0,l.jsx)(`span`,{className:`ibs-vision-pre-text`,children:`CREATIVE VISION`})]}),(0,l.jsx)(`h2`,{className:`ibs-vision-title`,children:`THE VISION`}),(0,l.jsx)(`div`,{className:`ibs-vision-rule`}),(0,l.jsx)(`p`,{className:`ibs-vision-lead`,children:`Where the raw grit of cinema meets the electric pulse of ink — a tribute to the golden era of visual storytelling, reimagined panel by panel.`}),(0,l.jsxs)(`p`,{className:`ibs-vision-body`,children:[`Conceived and crafted by the creative force of`,` `,(0,l.jsx)(`strong`,{children:`Abishake Raja`}),`, every frame is a statement — bold lines, deeper meaning. The `,(0,l.jsx)(`strong`,{children:`Cinema Payyan`}),` `,`collective doesn't just make films; they leave marks. This is not a behind-the-scenes — it's a front-row seat to obsession.`]}),(0,l.jsxs)(`div`,{className:`ibs-vision-cta-wrap`,onMouseEnter:()=>{f(!0),p.current&&(p.current.currentTime=0,p.current.play().catch(()=>{}))},onMouseLeave:()=>{f(!1),p.current&&p.current.pause()},children:[(0,l.jsxs)(`div`,{className:`ibs-cta-video-preview${d?` visible`:``}`,children:[(0,l.jsx)(`video`,{ref:p,src:o.vjPreviews[22],muted:!0,loop:!0,playsInline:!0,preload:`none`}),(0,l.jsx)(`div`,{className:`ibs-cta-video-preview-tag`,children:`PREVIEW`})]}),(0,l.jsx)(`a`,{href:u,target:`_blank`,rel:`noreferrer`,className:`ibs-vision-cta`,children:(0,l.jsx)(`span`,{children:`VIEW FULL ARCHIVE`})})]})]})]})]})]}),(0,l.jsxs)(`section`,{className:`ibs-sh-section`,children:[(0,l.jsx)(`div`,{className:`ibs-sh-glow-tr`}),(0,l.jsx)(`div`,{className:`ibs-sh-glow-bl`}),(0,l.jsxs)(`div`,{className:`ibs-sh-inner`,children:[(0,l.jsxs)(`div`,{className:`ibs-sh-left`,children:[(0,l.jsxs)(`div`,{className:`ibs-sh-pre`,children:[(0,l.jsx)(`div`,{className:`ibs-sh-pre-line`}),(0,l.jsx)(`span`,{className:`ibs-sh-pre-text`,children:`CINEMAPAYYAN ORIGINALS`})]}),(0,l.jsxs)(n.h2,{className:`ibs-sh-title`,initial:{opacity:0,x:-30},whileInView:{opacity:1,x:0},viewport:{once:!0},transition:{duration:.6,ease:[.16,1,.3,1]},children:[`SHADOW `,(0,l.jsx)(`span`,{className:`ibs-sh-title-cyan`,children:`PROMOTION`})]}),(0,l.jsx)(`div`,{className:`ibs-sh-rule`}),(0,l.jsxs)(`div`,{className:`ibs-sh-story`,children:[(0,l.jsx)(`p`,{className:`ibs-sh-quote`,children:`"When light bends, legends are born — and Sathyam felt every shadow."`}),(0,l.jsxs)(`p`,{className:`ibs-sh-body`,children:[(0,l.jsx)(`strong`,{style:{display:`block`,fontSize:`1.1rem`,marginBottom:`8px`,color:`#fff`},children:`We don't just promote stories; we live the impact.`}),`For `,(0,l.jsx)(`strong`,{children:`Sivakarthikeyan's`}),` `,(0,l.jsx)(`em`,{children:`Maaveeran`}),`, we transformed`,` `,(0,l.jsx)(`strong`,{children:`Sathyam Cinemas`}),` into a visceral battlefield of shadow and light. By blurring the lines between the screen and the streets, we ensured this warrior's journey wasn't just seen — it was `,(0,l.jsx)(`strong`,{children:`felt.`})]}),(0,l.jsxs)(`p`,{className:`ibs-sh-body`,children:[`Directed by `,(0,l.jsx)(`strong`,{children:`Madonne Ashwin`}),` · Celebrating `,(0,l.jsx)(`em`,{children:`#VeerameJeyam`}),` · Ideation & execution by `,(0,l.jsx)(`strong`,{children:`CinemaPayyan Inc`}),` — where every frame has a heartbeat.`]}),(0,l.jsx)(`a`,{href:`https://www.instagram.com/reel/CuoYbZqghwl/`,target:`_blank`,rel:`noreferrer`,className:`ibs-sh-cta`,children:(0,l.jsx)(`span`,{children:`WATCH FULL VIDEO 🔥`})})]})]}),(0,l.jsx)(`div`,{className:`ibs-sh-right`,children:(0,l.jsxs)(`a`,{href:`https://www.instagram.com/reel/CuoYbZqghwl/`,target:`_blank`,rel:`noreferrer`,className:`ibs-sh-video-card`,children:[(0,l.jsx)(s,{className:`ibs-sh-vid`,children:(0,l.jsx)(`source`,{src:o.vjPreviews[33],type:`video/mp4`})}),(0,l.jsx)(`div`,{className:`ibs-sh-vid-grad`}),(0,l.jsx)(`div`,{className:`ibs-sh-vid-tag`,children:`REEL`}),(0,l.jsx)(`div`,{className:`ibs-sh-vid-overlay`,children:(0,l.jsx)(`span`,{className:`ibs-sh-vid-label`,children:`WATCH NOW`})}),(0,l.jsx)(`div`,{className:`ibs-sh-scan`})]})})]})]})]})};export{d as default};
+      `;

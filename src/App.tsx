@@ -21,6 +21,7 @@ const CreativeProducer = lazy(() => import("./CreativeProducer"));
 const Accelerator = lazy(() => import("./Accelerator"));
 const InkbloodAndShadows = lazy(() => import("./Inkbloodandshadows"));
 const CinemaChannels = lazy(() => import("./Cinemachannels"));
+const NowPromoting = lazy(() => import("./NowPromoting"));
 import SectionDivider from "./Sectiondivider";
 import CinemaNavigator from "./RotaryNavigator";
 
@@ -262,6 +263,12 @@ function App() {
               <SectionDivider variant="scanline" label="SHORTS PROMOTION" index={11} />
               <section id="shorts">
                 <ShortsPromotion />
+              </section>
+
+              {/* ══ NOW PROMOTING ══ */}
+              <SectionDivider variant="timecode" label="NOW PROMOTING" index={12} />
+              <section id="now-promoting">
+                <NowPromoting />
               </section>
 
               {/* ══ FINISHED PROJECTS ══ */}

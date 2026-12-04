@@ -30,6 +30,7 @@ const SECTIONS: Section[] = [
   { id: "accelerator", label: "ACCELERATOR",       sub: "INDUSTRY LINKS",    ref: null,           route: null        },
   { id: "inkblood",    label: "INKBLOOD",          sub: "BTS COMIC",         ref: null,           route: null        },
   { id: "shorts",      label: "SHORTS",            sub: "PROMOTIONS",        ref: null,           route: null        },
+  { id: "now-promoting", label: "NOW PROMOTING",  sub: "INJI VELLAM · APPA KUTTY", ref: null,     route: null        },
   { id: "work",        label: "FINISHED PROJECTS", sub: "PORTFOLIO",         ref: "workRef",      route: null        },
   { id: "contact",     label: "CONTACT",           sub: "BOOK A SESSION",    ref: "contactRef",   route: null        },
   { id: "munai",       label: "MUNAI",             sub: "ORIGINALS",         ref: null,           route: "/munai"    },

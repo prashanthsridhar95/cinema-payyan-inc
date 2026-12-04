@@ -67,6 +67,8 @@ import Prabas from './Prabas.AR.webp';
 import Lokash from './Lokash.Ar.webp';
 import Bannerrr2 from './Banerrrrrrrr2.webp';
 import ComicCOverimg from './ComicCoverimg.webp';
+import InjiVellamPoster from './InjiVellamPoster.webp';
+import RamayanaPoster from './RamayanaPoster.webp';
 import ComicPag0 from './ComicPag0.webp';
 import ComicPag1 from './ComicPag1.webp';
 import ComicPag2 from './ComicPag2.webp';
@@ -153,7 +155,7 @@ export const Images: AssetStore = {
   NeeyaoliHost,JaamJaam,CreativePr1,CreativePr2,CreativePr3,
   CreativePr4,CreativePr5,FilmroleAbishake,AbishakeWhite,Thalivar,Vp,Vijay,Nani,
   Danush,Str,Tyagaraja,Keerthi,AnirutRavi,Prabas,Lokash,Bannerrr2,Angammal,Kumki2,
-  Gevi,RetroImg,KadalReset,SnakeAndLader,Adipurshan,Ragut,Adiya,ComicCOverimg,ComicPag0,
+  Gevi,RetroImg,KadalReset,SnakeAndLader,Adipurshan,Ragut,Adiya,ComicCOverimg,InjiVellamPoster,RamayanaPoster,ComicPag0,
   ComicPag1,ComicPag2,ComicPag3,ComicPag4,ComicPag5,ComicPag6,ComicPag7,ScreenshotVP,ScreenshotAR,
   ScreenshotKH,ScreenshotAS,ScreenshotAD,ScreenshotVJS,ScreenshotGVM,ScreenshotSTR,ScreenshotTK,ScreenshotDQ,LCU
 };
