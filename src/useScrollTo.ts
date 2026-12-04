@@ -1,4 +1,7 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
+import type { RefObject } from 'react';
+
+export type ScrollTarget = string | RefObject<HTMLElement | null> | null;
 
 export const useScrollTo = () => {
   const homeRef = useRef<HTMLDivElement>(null);
@@ -7,34 +10,19 @@ export const useScrollTo = () => {
   const contactRef = useRef<HTMLDivElement>(null);
   const promotionsRef = useRef<HTMLDivElement>(null);
 
-  const refs: Record<string, React.RefObject<HTMLDivElement>> = {
-    homeRef,
-    aboutRef,
-    workRef,
-    contactRef,
-    promotionsRef
+  const refsByName: Record<string, RefObject<HTMLElement | null>> = {
+    homeRef, aboutRef, workRef, contactRef, promotionsRef,
   };
 
-  type ScrollTarget = keyof typeof refs | React.RefObject<HTMLElement> | null;
-
   const scrollToSection = (target: ScrollTarget) => {
-    let elementRef: React.RefObject<HTMLElement> | undefined;
-
-    if (typeof target === 'string') {
-      elementRef = refs[target];
-    } else if (target && 'current' in target) {
-      elementRef = target;
-    }
-
-    if (elementRef && elementRef.current) {
-      window.scrollTo({
-        top: elementRef.current.offsetTop,
-        behavior: 'smooth',
-      });
+    const el = typeof target === 'string' ? refsByName[target]?.current : target?.current;
+    if (el) {
+      window.scrollTo({ top: el.offsetTop, behavior: 'smooth' });
     } else {
       console.error("Scroll target invalid:", target);
     }
   };
+
   return {
     scrollToSection,
     homeRef,

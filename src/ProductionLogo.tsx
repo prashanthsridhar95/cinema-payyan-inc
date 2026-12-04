@@ -42,7 +42,6 @@ const ProductionLogo: React.FC = () => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
 
         /* ─── BG: Cold Steel Ink #080d12 ─────────────
            Previous section (Work) = #111009 warm charcoal
@@ -370,7 +369,7 @@ const ProductionLogo: React.FC = () => {
           >
             {quadrupledLogos.map((logo, index) => (
               <div key={index} className="cp-logo-cell">
-                <img src={logo.img} alt="Production Partner" draggable={false} />
+                <img loading="lazy" decoding="async" src={logo.img} alt="Production Partner" draggable={false} />
               </div>
             ))}
           </motion.div>

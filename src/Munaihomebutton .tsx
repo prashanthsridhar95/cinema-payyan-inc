@@ -14,7 +14,6 @@ export default function MunaiHomeButton() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700&display=swap');
 
         .mhb-wrap {
           position: fixed;
@@ -82,7 +81,7 @@ export default function MunaiHomeButton() {
       `}</style>
 
       <button className="mhb-wrap" onClick={() => navigate("/")} aria-label="Back to home">
-        <img src={Images.logo} alt="CinemaPayyan" className="mhb-logo" />
+        <img loading="lazy" decoding="async" src={Images.logo} alt="CinemaPayyan" className="mhb-logo" />
         <div className="mhb-text">
           <span className="mhb-arrow">← BACK TO SITE</span>
           <span className="mhb-label">CINEMAPAYYAN</span>

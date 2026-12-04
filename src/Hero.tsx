@@ -62,15 +62,19 @@ export default function Hero({ onScrollRequest }: HeroProps) {
   }, []);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setGatePhase('gone');
-      setReady(true);
-      setCountOn(true);
-      return;
+    // Skip the intro for reduced motion, or if it already played this session
+    let seen = false;
+    try { seen = sessionStorage.getItem('cp-intro-seen') === '1'; } catch { /* storage blocked */ }
+    if (prefersReducedMotion || seen) {
+      const t0 = setTimeout(() => { setGatePhase('gone'); setReady(true); setCountOn(true); }, 0);
+      return () => clearTimeout(t0);
     }
 
-    const t1 = setTimeout(() => setGatePhase('exit'),    2400);
-    const t2 = setTimeout(() => { setGatePhase('gone'); setReady(true); setCountOn(true); }, 3100);
+    const t1 = setTimeout(() => setGatePhase('exit'),    1100);
+    const t2 = setTimeout(() => {
+      setGatePhase('gone'); setReady(true); setCountOn(true);
+      try { sessionStorage.setItem('cp-intro-seen', '1'); } catch { /* storage blocked */ }
+    }, 1600);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [prefersReducedMotion]);
 
@@ -148,7 +152,6 @@ export default function Hero({ onScrollRequest }: HeroProps) {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;0,800;1,700;1,800&family=Bebas+Neue&family=Inter:wght@300;400;700;900&display=swap');
 
         .bebas-font { font-family: 'Bebas Neue', sans-serif; }
         .inter-font  { font-family: 'Inter', sans-serif; }
@@ -256,7 +259,7 @@ export default function Hero({ onScrollRequest }: HeroProps) {
           width: 0; height: 2px;
           background: linear-gradient(90deg, #fde047, #32c5f4);
           margin: 20px auto;
-          animation: h3BarGrow 0.8s ease forwards 0.5s;
+          animation: h3BarGrow 0.55s ease forwards 0.3s;
         }
         @keyframes h3BarGrow { to { width: min(220px, 60vw); } }
 
@@ -667,7 +670,7 @@ export default function Hero({ onScrollRequest }: HeroProps) {
               ? { opacity: 0, y: -30, filter: 'blur(8px)' }
               : { opacity: 1, y: 0,   filter: 'blur(0px)' }
             }
-            transition={{ duration: 0.65, ease: [0.77,0,0.18,1] }}
+            transition={{ duration: 0.5, ease: [0.77,0,0.18,1] }}
           >
             <motion.p
               className="h3-gate-pre"
@@ -705,7 +708,7 @@ export default function Hero({ onScrollRequest }: HeroProps) {
               className="h3-gate-sub"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.7 }}
+              transition={{ delay: 0.45 }}
             >
               PRODUCTIONS · INC · EST. 2023
             </motion.p>

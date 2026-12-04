@@ -26,7 +26,6 @@ const Munai: React.FC = () => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
 
         /* ═══════════════════════════════════════════
            COLORS EXTRACTED FROM Munai1.jpg
@@ -427,7 +426,7 @@ const Munai: React.FC = () => {
                   <div className="cp-mn-img-tag">
                     {String(i + 1).padStart(2, '0')} / {String(sections.length).padStart(2, '0')}
                   </div>
-                  <img src={item.img} alt={item.title} className="cp-mn-img" />
+                  <img loading="lazy" decoding="async" src={item.img} alt={item.title} className="cp-mn-img" />
                   <div className="cp-mn-img-scan" />
                 </div>
               </motion.div>

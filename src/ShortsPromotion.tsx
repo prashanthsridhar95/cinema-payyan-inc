@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
+import LazyVideo from "./LazyVideo";
 import { VideoAssets, Images } from "./assets/assets";
 
 /* ─────────────────────────────────────────────────────────
@@ -113,9 +114,9 @@ const MobileCarousel: React.FC<{ items: CarouselItem[]; label: string }> = ({ it
               draggable={false} onClick={onLinkClick}
               className={`cp-mob-card ${item.aspect === "9/16" ? "cp-mob-card--portrait" : "cp-mob-card--landscape"}`}
             >
-              <video autoPlay muted loop playsInline className="cp-mob-card-vid">
+              <LazyVideo className="cp-mob-card-vid">
                 <source src={VideoAssets.vjPreviews[item.id]} type="video/mp4" />
-              </video>
+              </LazyVideo>
               <div className="cp-mob-card-grad" />
               {item.tag && <span className="cp-mob-card-tag">{item.tag}</span>}
               <p className="cp-mob-card-title">{item.title}</p>
@@ -171,7 +172,6 @@ const ShortsPromotion: React.FC = () => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
 
         /* ══ ROOT ══ */
         .cp-sp-section {
@@ -785,9 +785,9 @@ const ShortsPromotion: React.FC = () => {
 
                         {/* LEFT — VPNEW review video */}
                         <a href="https://youtu.be/aHxx-NtpAwQ?si=hoArL4w8_2clt2O7" target="_blank" rel="noreferrer" className="cp-sp-dual-vid-card">
-                          <video autoPlay muted loop playsInline>
+                          <LazyVideo>
                             <source src={VideoAssets.vjPreviews[38]} type="video/mp4" />
-                          </video>
+                          </LazyVideo>
                           <div className="cp-sp-dual-vid-tag cp-sp-dual-vid-tag--yellow">
                             <span className="cp-sp-dual-dot" />REVIEW
                           </div>
@@ -797,9 +797,9 @@ const ShortsPromotion: React.FC = () => {
 
                         {/* RIGHT — Amazon Prime special video */}
                         <a href="https://youtu.be/tclNknwYTS0?si=6PeS3GpsiD7bqPJS" target="_blank" rel="noreferrer" className="cp-sp-dual-vid-card" style={{borderRight:"none"}}>
-                          <video autoPlay muted loop playsInline>
+                          <LazyVideo>
                             <source src={VideoAssets.vjPreviews[32]} type="video/mp4" />
-                          </video>
+                          </LazyVideo>
                           <div className="cp-sp-dual-vid-tag" style={{background:"#00A8E1",color:"#fff"}}>
                             <span className="cp-sp-dual-dot" style={{background:"#fff"}} />AMAZON PRIME
                           </div>
@@ -824,7 +824,7 @@ const ShortsPromotion: React.FC = () => {
                       {topYT.map((vid) => (
                         <a key={vid.id} href={vid.link} target="_blank" rel="noreferrer" className="cp-sp-yt-card">
                           <div className="cp-sp-thumb">
-                            <video autoPlay muted loop playsInline className="cp-sp-vid"><source src={VideoAssets.vjPreviews[vid.id]} type="video/mp4" /></video>
+                            <LazyVideo className="cp-sp-vid"><source src={VideoAssets.vjPreviews[vid.id]} type="video/mp4" /></LazyVideo>
                             <div className="cp-sp-thumb-grad" />
                             <div className="cp-sp-yt-tag">YT</div>
                             <div className="cp-sp-hover-overlay"><span className="cp-sp-hover-label">WATCH NOW</span></div>
@@ -841,7 +841,7 @@ const ShortsPromotion: React.FC = () => {
                 <div className="cp-mobile-only">
                   {/* VPNEW review video */}
                   <a href="https://youtu.be/aHxx-NtpAwQ?si=hoArL4w8_2clt2O7" target="_blank" rel="noreferrer" className="cp-sp-special-mob" style={{marginBottom:"12px"}}>
-                    <video autoPlay muted loop playsInline><source src={VideoAssets.vjPreviews[38]} type="video/mp4" /></video>
+                    <LazyVideo><source src={VideoAssets.vjPreviews[38]} type="video/mp4" /></LazyVideo>
                     <div className="cp-sp-special-mob-info">
                       <div className="cp-sp-special-mob-pre"><div className="cp-sp-special-mob-pre-line" /><span className="cp-sp-special-mob-pre-txt">REVIEW · FEATURED</span></div>
                       <p className="cp-sp-special-mob-title" style={{color:"#fde047"}}>LATEST RELEASE</p>
@@ -849,7 +849,7 @@ const ShortsPromotion: React.FC = () => {
                   </a>
                   {/* Amazon Prime special video */}
                   <a href="https://youtu.be/tclNknwYTS0?si=6PeS3GpsiD7bqPJS" target="_blank" rel="noreferrer" className="cp-sp-special-mob">
-                    <video autoPlay muted loop playsInline><source src={VideoAssets.vjPreviews[32]} type="video/mp4" /></video>
+                    <LazyVideo><source src={VideoAssets.vjPreviews[32]} type="video/mp4" /></LazyVideo>
                     <div className="cp-sp-special-mob-info">
                       <div className="cp-sp-special-mob-pre"><div className="cp-sp-special-mob-pre-line" /><span className="cp-sp-special-mob-pre-txt" style={{color:"#00A8E1"}}>AMAZON PRIME ASSOCIATION</span></div>
                       <p className="cp-sp-special-mob-title">CINEMAPAYYAN SPECIAL PROMOTION</p>
@@ -884,9 +884,9 @@ const ShortsPromotion: React.FC = () => {
                       <div className="cp-events-grid">
                         {eventsReels.map((reel) => (
                           <a key={reel.id} href={reel.link} target="_blank" rel="noreferrer" className="cp-sp-reel-card">
-                            <video autoPlay muted loop playsInline style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}>
+                            <LazyVideo style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}>
                               <source src={VideoAssets.vjPreviews[reel.id]} type="video/mp4" />
-                            </video>
+                            </LazyVideo>
                             <div className="cp-sp-reel-grad" />
                             <div className="cp-sp-reel-tl" /><div className="cp-sp-reel-br" />
                             <div className="cp-sp-yt-tag">{reel.tag}</div>
@@ -922,7 +922,7 @@ const ShortsPromotion: React.FC = () => {
                     <ScrollReveal>
                       {/* compact inline header */}
                       <div className="cp-cd-compact-header">
-                        <img src={Images.logo} alt="CinemaPayyan" className="cp-cd-compact-logo" />
+                        <img loading="lazy" decoding="async" src={Images.logo} alt="CinemaPayyan" className="cp-cd-compact-logo" />
                         <div className="cp-cd-compact-text">
                           <span className="cp-cd-compact-over">SIGNATURE FORMAT</span>
                           <h2 className="cp-cd-compact-title">COUNTDOWN SPECIALTY</h2>
@@ -935,9 +935,9 @@ const ShortsPromotion: React.FC = () => {
                       <div className="cp-cd-reels-grid">
                         {countdownReels.map((reel) => (
                           <a key={reel.id} href={reel.link} target="_blank" rel="noreferrer" className="cp-sp-reel-card">
-                            <video autoPlay muted loop playsInline style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}>
+                            <LazyVideo style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}>
                               <source src={VideoAssets.vjPreviews[reel.id]} type="video/mp4" />
-                            </video>
+                            </LazyVideo>
                             <div className="cp-sp-reel-grad" />
                             <div className="cp-sp-reel-tl" /><div className="cp-sp-reel-br" />
                             <div className="cp-sp-yt-tag">{reel.tag}</div>
@@ -953,7 +953,7 @@ const ShortsPromotion: React.FC = () => {
                 {/* MOBILE */}
                 <div className="cp-mobile-only">
                   <div className="cp-cd-mob-brand">
-                    <img src={Images.logo} alt="CinemaPayyan" className="cp-cd-mob-logo" />
+                    <img loading="lazy" decoding="async" src={Images.logo} alt="CinemaPayyan" className="cp-cd-mob-logo" />
                     <div className="cp-cd-mob-pre">
                       <div className="cp-cd-mob-pre-line" />
                       <span className="cp-cd-mob-pre-text">SIGNATURE FORMAT</span>

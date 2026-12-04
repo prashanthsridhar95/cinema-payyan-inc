@@ -1,0 +1,1 @@
+import{b as e,d as t,f as n,r,v as i}from"./proxy-CdVpldvJ.js";var a=e(i(),1);function o(e){let i=(0,a.useRef)(0),{isStatic:o}=(0,a.useContext)(r);(0,a.useEffect)(()=>{if(o)return;let r=({timestamp:t,delta:n})=>{i.current||=t,e(t-i.current,n)};return n.update(r,!0),()=>t(r)},[e])}export{o as t};

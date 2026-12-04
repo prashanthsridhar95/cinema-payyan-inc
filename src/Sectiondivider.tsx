@@ -11,7 +11,6 @@ interface SectionDividerProps {
 const pad = (n: number) => String(n).padStart(2, '0');
 
 const SHARED_CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&display=swap');
 
 /* ── keyframes ── */
 @keyframes cpdPerf      { to { transform: translateX(-1480px); } }

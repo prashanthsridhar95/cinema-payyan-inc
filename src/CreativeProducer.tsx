@@ -18,7 +18,6 @@ const CreativeProducer = () => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;700;900&display=swap');
 
         .cpcp-section {
           background: #0e0814;
@@ -448,7 +447,7 @@ const CreativeProducer = () => {
               <div className="cpcp-logo-corner cpcp-logo-corner--tr" />
               <div className="cpcp-logo-corner cpcp-logo-corner--bl" />
               <div className="cpcp-logo-corner cpcp-logo-corner--br" />
-              <img
+              <img loading="lazy" decoding="async"
                 src={Images.logo}
                 alt="CinemaPayyan"
                 className="cpcp-logo-img"
@@ -506,7 +505,7 @@ const CreativeProducer = () => {
             >
               {/* full poster — contain, centered, no crop */}
               <div className="cpcp-lcu-img-wrap cpcp-lcu-img-wrap--contain">
-                <img
+                <img loading="lazy" decoding="async"
                   src={Images.madrasMatniee}
                   alt="Madras Matinee"
                   className="cpcp-lcu-img"
@@ -607,7 +606,7 @@ const CreativeProducer = () => {
               transition={{ duration: 0.65, delay: 0.2 }}
             >
               <div className="cpcp-lcu-img-wrap cpcp-lcu-img-wrap--cover">
-                <img
+                <img loading="lazy" decoding="async"
                   src={Images.LCU}
                   alt="Origins of LCU"
                   className="cpcp-lcu-img"

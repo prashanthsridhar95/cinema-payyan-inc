@@ -5,6 +5,7 @@ import Header from "./Header";
 import Hero from "./Hero";
 import Logo from "./Logo";
 import { useScrollTo } from "./useScrollTo";
+import type { ScrollTarget } from "./useScrollTo";
 import { lazy, Suspense } from "react";
 import LenisScroller from "./LenisScroller";
 const About = lazy(() => import("./About"));
@@ -48,8 +49,6 @@ function App() {
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "auto";
   }, [isMenuOpen]);
-
-  type ScrollTarget = keyof ReturnType<typeof useScrollTo>['refs'] | React.RefObject<HTMLElement> | null;
 
   const handleScrollRequest = (target: ScrollTarget): void => {
     setIsMenuOpen(false);
@@ -190,7 +189,6 @@ function App() {
                   className="cinenaPaitanBanner"
                   style={{
                     backgroundImage: `url(${Images.banner})`,
-                    // @ts-expect-error: custom CSS variable is valid in CSSProperties
                     "--scroll-offset": `${offset}px`,
                   } as React.CSSProperties}
                 >

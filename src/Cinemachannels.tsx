@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { Play, Instagram, Facebook, Twitter, Youtube, ExternalLink } from "lucide-react";
 import { Images, VideoAssets } from "./assets/assets";
@@ -72,6 +72,9 @@ function RadioMicIcon({ size = 20 }: { size?: number }) {
 ───────────────────────────────────────────── */
 type TabId = "vj" | "openpannaa" | "rj";
 
+/* Random once per page load — stable across re-renders */
+const RJ_WAVE_HEIGHTS = Array.from({ length: 22 }, () => 4 + Math.random() * 14);
+
 const TABS: { id: TabId; label: string; sub: string; accent: string; borderColor: string }[] = [
   { id: "vj",        label: "VJ",         sub: "CURATED CONVERSATIONS", accent: "#fde047", borderColor: "rgba(253,224,71,0.35)"  },
   { id: "openpannaa",label: "OPEN PANNAA", sub: "FILM CRITIC · YOUTUBE", accent: "#ff4444", borderColor: "rgba(255,68,68,0.35)"   },
@@ -84,25 +87,29 @@ const TABS: { id: TabId; label: string; sub: string; accent: string; borderColor
 function VJCard({ video, isActive, onActivate }: { video: typeof vjVideos[0]; index: number; isActive: boolean; onActivate: () => void }) {
   const [hovered, setHovered] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const cardInView = useInView(cardRef, { margin: "200px 0px" });
 
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    if (hovered || isActive) { v.muted = true; v.play().catch(() => {}); }
-    else { v.pause(); v.currentTime = 0; }
-  }, [hovered, isActive]);
+    // Only fetch/play the preview when the card is hovered, or active and on screen
+    if (hovered || (isActive && cardInView)) { v.muted = true; v.play().catch(() => {}); }
+    else if (!v.paused) { v.pause(); v.currentTime = 0; }
+  }, [hovered, isActive, cardInView]);
 
   const show = hovered || isActive;
 
   return (
     <div
+      ref={cardRef}
       className={`cc-vj-card${isActive ? " cc-vj-card--active" : ""}`}
       onMouseEnter={() => { setHovered(true); onActivate(); }}
       onMouseLeave={() => setHovered(false)}
       onClick={onActivate}
     >
       <div className="cc-vj-media">
-        <img src={video.thumb} alt={video.title} className={`cc-vj-thumb${show ? " cc-vj-thumb--hide" : ""}`} />
+        <img loading="lazy" decoding="async" src={video.thumb} alt={video.title} className={`cc-vj-thumb${show ? " cc-vj-thumb--hide" : ""}`} />
         <video ref={videoRef} src={video.preview} className={`cc-vj-vid${show ? " cc-vj-vid--show" : ""}`} muted loop playsInline preload="none" />
         <div className="cc-vj-overlay" />
         <span className="cc-vj-ghost">{String(video.id).padStart(2,"0")}</span>
@@ -203,7 +210,7 @@ const CinemaChannels = () => {
   const inView     = useInView(headerRef, { once: true, amount: 0.3 });
 
   const currentTab = TABS.find(t => t.id === activeTab)!;
-  const rjWaveHeights = useMemo(() => Array.from({ length: 22 }, () => 4 + Math.random() * 14), []);
+  const rjWaveHeights = RJ_WAVE_HEIGHTS;
 
 
   const CARD_W   = 340;
@@ -238,7 +245,6 @@ const CinemaChannels = () => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;700;900&display=swap');
 
         /* ═══════════════════════════════════
            SECTION SHELL
@@ -1027,7 +1033,7 @@ const CinemaChannels = () => {
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <div className="cc-op-hero">
-                    <img src={Images.openpanna} alt="Open Pannaa" className="cc-op-hero-img" />
+                    <img loading="lazy" decoding="async" src={Images.openpanna} alt="Open Pannaa" className="cc-op-hero-img" />
                     <div className="cc-op-hero-vig" />
                     <div className="cc-op-hero-bar">
                       <div className="cc-op-hero-live">
@@ -1050,7 +1056,7 @@ const CinemaChannels = () => {
 
                   <div className="cc-op-footer">
                     <div className="cc-op-logo-wrap">
-                      <img src={Images.OpenPannaimg} alt="Open Pannaa" className="cc-op-logo" />
+                      <img loading="lazy" decoding="async" src={Images.OpenPannaimg} alt="Open Pannaa" className="cc-op-logo" />
                       <motion.div className="cc-op-logo-ring"
                         animate={{ rotate: 360 }}
                         transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
@@ -1087,7 +1093,7 @@ const CinemaChannels = () => {
                 >
                   <div className="cc-rj-stage">
                     <a href="https://soundcloud.com/rj-abishek" target="_blank" rel="noreferrer" className="cc-rj-card">
-                      <img src={Images.AbishakeAudio} alt="RJ Archive" className="cc-rj-img" />
+                      <img loading="lazy" decoding="async" src={Images.AbishakeAudio} alt="RJ Archive" className="cc-rj-img" />
                       <div className="cc-rj-strip">
                         <div className="cc-rj-strip-l">
                           <span className="cc-rj-on-air">ON AIR</span>

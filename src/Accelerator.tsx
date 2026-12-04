@@ -93,7 +93,6 @@ const Accelerator: React.FC = () => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;700;900&display=swap');
 
         :root {
           --cyan: #32c5f4;
@@ -522,7 +521,7 @@ const Accelerator: React.FC = () => {
             <div className="acc-visual-side">
               <div className="acc-portrait-container">
                 <div className="acc-img-glow" />
-                <img src={Images.AbishakeWhite} alt="Abishek Raaja" className="acc-portrait-img" />
+                <img loading="lazy" decoding="async" src={Images.AbishakeWhite} alt="Abishek Raaja" className="acc-portrait-img" />
 
                 {/* Status tag moved to CTA row */}
               </div>
@@ -632,7 +631,7 @@ const Accelerator: React.FC = () => {
                 {tripled.map((img, i) => (
                   <div key={i} className="acc-slide-card">
                     <div className="acc-card-inner">
-                      <img src={img} alt="Legacy Star" draggable={false} loading="lazy" />
+                      <img loading="lazy" decoding="async" src={img} alt="Legacy Star" draggable={false} />
                       <div className="acc-card-overlay" />
                       <div className="acc-card-corner-tl" />
                       <div className="acc-card-corner-br" />

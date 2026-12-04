@@ -58,7 +58,6 @@ const Work: React.FC = () => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap');
 
         :root {
           --font-display : 'Bebas Neue', sans-serif;
@@ -416,7 +415,7 @@ const Work: React.FC = () => {
             {duplicatedProjects.map((proj, index) => (
               <div key={index} className="cp-film-card">
                 <div className="cp-img-box">
-                  <img src={proj.img} alt={proj.title} draggable={false} />
+                  <img loading="lazy" decoding="async" src={proj.img} alt={proj.title} draggable={false} />
                   <div className="cp-card-overlay">
                     <span className="cp-card-label">PROMOTIONAL PARTNER</span>
                     <h2 className="cp-card-title">{proj.title}</h2>

@@ -1,6 +1,7 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Images, VideoAssets } from "./assets/assets";
+import LazyVideo from "./LazyVideo";
 
 const INSTAGRAM_REEL = "https://www.instagram.com/reel/DJTP1Aiz1ps/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==";
 
@@ -40,7 +41,6 @@ const InkbloodAndShadows: React.FC = () => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
 
         /* ═══════════════════════════════════════
            COMIC SECTION
@@ -585,7 +585,7 @@ const InkbloodAndShadows: React.FC = () => {
                 <span>BEHIND THE SCENES</span>
               </div>
               <div className="ibs-bts-img-wrap">
-                <img src={Images.ComicCOverimg} alt="BTS" className="ibs-bts-img" />
+                <img loading="lazy" decoding="async" src={Images.ComicCOverimg} alt="BTS" className="ibs-bts-img" />
                 <div className="ibs-bts-vignette" />
               </div>
               <div className="ibs-bts-corner ibs-bts-corner-tl" />
@@ -607,7 +607,7 @@ const InkbloodAndShadows: React.FC = () => {
                   exit={{ opacity: 0, scale: 1.02 }}
                   transition={{ duration: 0.25 }}
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={comicPages[currentPage]}
                     alt="Comic Page"
                     className="ibs-comic-sheet-img"
@@ -752,9 +752,9 @@ const InkbloodAndShadows: React.FC = () => {
               rel="noreferrer"
               className="ibs-sh-video-card"
             >
-              <video autoPlay muted loop playsInline className="ibs-sh-vid">
+              <LazyVideo className="ibs-sh-vid">
                 <source src={VideoAssets.vjPreviews[33]} type="video/mp4" />
-              </video>
+              </LazyVideo>
               <div className="ibs-sh-vid-grad" />
               <div className="ibs-sh-vid-tag">REEL</div>
               <div className="ibs-sh-vid-overlay">

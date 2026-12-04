@@ -18,7 +18,6 @@ const About = forwardRef<HTMLDivElement>((props, ref) => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;700;900&display=swap');
 
         .cp-ab-section {
           width: 100%;
@@ -263,7 +262,7 @@ const About = forwardRef<HTMLDivElement>((props, ref) => {
         <div className="cp-ab-train-wrap">
           <div className="cp-ab-train-track">
             {[...movieTrain, ...movieTrain, ...movieTrain].map((img, i) => (
-              <img key={i} src={img} alt="Brand" className="cp-ab-train-logo" />
+              <img loading="lazy" decoding="async" key={i} src={img} alt="Brand" className="cp-ab-train-logo" />
             ))}
           </div>
         </div>
@@ -279,7 +278,7 @@ const About = forwardRef<HTMLDivElement>((props, ref) => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <img
+            <img loading="lazy" decoding="async"
               src={Images.abishakeRaja}
               alt="Abishek Raaja"
               className="cp-ab-img"

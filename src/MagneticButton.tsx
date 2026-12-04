@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import type { ReactNode, MouseEvent } from "react";
 
@@ -12,7 +12,6 @@ interface MagneticButtonProps {
 }
 
 export default function MagneticButton({ children, className = "", onClick, href, target, rel }: MagneticButtonProps) {
-  const ref = useRef<any>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isFinePointer, setIsFinePointer] = useState(false);
 
@@ -37,8 +36,7 @@ export default function MagneticButton({ children, className = "", onClick, href
   const handleMouse = (e: MouseEvent<HTMLElement>) => {
     if (!isFinePointer) return;
     const { clientX, clientY } = e;
-    if (!ref.current) return;
-    const { height, width, left, top } = ref.current.getBoundingClientRect();
+    const { height, width, left, top } = e.currentTarget.getBoundingClientRect();
     const middleX = clientX - (left + width / 2);
     const middleY = clientY - (top + height / 2);
     setPosition({ x: middleX * 0.3, y: middleY * 0.3 });
@@ -49,7 +47,6 @@ export default function MagneticButton({ children, className = "", onClick, href
   };
 
   const commonProps = {
-    ref,
     onMouseMove: isFinePointer ? handleMouse : undefined,
     onMouseLeave: isFinePointer ? reset : undefined,
     className,

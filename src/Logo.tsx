@@ -2,18 +2,6 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, useSpring, useMotionValue } from "framer-motion";
 import { Images } from "./assets/assets";
 
-// ── Inject Google Fonts into <head> ──
-const injectFonts = () => {
-  const id = "cp-font-link";
-  if (document.getElementById(id)) return;
-  const link = document.createElement("link");
-  link.id = id;
-  link.rel = "stylesheet";
-  link.href =
-    "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap";
-  document.head.appendChild(link);
-};
-
 const Logo: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [pulse, setPulse] = useState(false);
@@ -25,10 +13,6 @@ const Logo: React.FC = () => {
   const sy = useSpring(my, { stiffness: 120, damping: 18 });
 
   const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    injectFonts();
-  }, []);
 
   useEffect(() => {
     const onScroll = () => {

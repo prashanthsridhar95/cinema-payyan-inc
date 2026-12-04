@@ -3,11 +3,11 @@ import { useNavigate, useLocation } from "react-router-dom";
 
 interface CinemaNavigatorProps {
   refs: {
-    homeRef?: React.RefObject<HTMLElement>;
-    aboutRef?: React.RefObject<HTMLElement>;
-    workRef?: React.RefObject<HTMLElement>;
-    promotionsRef?: React.RefObject<HTMLElement>;
-    contactRef?: React.RefObject<HTMLElement>;
+    homeRef?: React.RefObject<HTMLElement | null>;
+    aboutRef?: React.RefObject<HTMLElement | null>;
+    workRef?: React.RefObject<HTMLElement | null>;
+    promotionsRef?: React.RefObject<HTMLElement | null>;
+    contactRef?: React.RefObject<HTMLElement | null>;
   };
 }
 
@@ -47,13 +47,13 @@ export default function CinemaNavigator({ refs }: CinemaNavigatorProps) {
   const collapseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rafRef = useRef<number>(0);
 
-  const resolveSectionElement = (sec: Section): HTMLElement | null => {
+  const resolveSectionElement = useCallback((sec: Section): HTMLElement | null => {
     if (sec.ref) {
       const refObject = refs[sec.ref];
       if (refObject?.current) return refObject.current;
     }
     return document.getElementById(sec.id);
-  };
+  }, [refs]);
 
   /* ── show nav after 80px scroll (always visible on Munai) ── */
   useEffect(() => {
@@ -97,7 +97,7 @@ export default function CinemaNavigator({ refs }: CinemaNavigatorProps) {
     window.addEventListener("scroll", fn, { passive: true });
     fn();
     return () => window.removeEventListener("scroll", fn);
-  }, [refs, isMunai]);
+  }, [resolveSectionElement, isMunai]);
 
   const goHome = useCallback(() => {
     navigate("/");
@@ -127,7 +127,7 @@ export default function CinemaNavigator({ refs }: CinemaNavigatorProps) {
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     setMobileOpen(false);
     setExpanded(false);
-  }, [refs, navigate, isMunai]);
+  }, [resolveSectionElement, navigate, isMunai]);
 
   const handleMouseEnter = () => {
     if (collapseTimer.current) clearTimeout(collapseTimer.current);
@@ -144,7 +144,6 @@ export default function CinemaNavigator({ refs }: CinemaNavigatorProps) {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;700&display=swap');
 
         /* ════════════════════════════════
            DESKTOP VERTICAL STRIP
