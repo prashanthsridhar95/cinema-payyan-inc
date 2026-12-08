@@ -51,7 +51,7 @@ import CreativePr2 from './CreativePr2.webp';
 import CreativePr3 from './CreativePr3.webp';
 import CreativePr4 from './CreativePr4.webp';
 import CreativePr5 from './CreativePr5.webp';
-import FilmroleAbishake from './filmroleabishake.webp';
+import ChiyaanHostPoster from './chiyaanHostPoster.webp';
 import AbishakeWhite from './AbishakerajaWhite.webp';
 import Thalivar from './Talivar.AR.webp';
 import Vijay from './Vijay.Ar.webp';
@@ -152,7 +152,7 @@ export const Images: AssetStore = {
   chitha, dear, Eraivan, stareda, Munai1, Munai2, Munai3, Munai4,
   Munai5, Munai6, Munai7, Munai8, Munai9, AbishakeAudio,openpanna,OpenPannaimg,
   NeeyaoliHost,JaamJaam,CreativePr1,CreativePr2,CreativePr3,
-  CreativePr4,CreativePr5,FilmroleAbishake,AbishakeWhite,Thalivar,Vp,Vijay,Nani,
+  CreativePr4,CreativePr5,ChiyaanHostPoster,AbishakeWhite,Thalivar,Vp,Vijay,Nani,
   Danush,Str,Tyagaraja,Keerthi,AnirutRavi,Prabas,Lokash,Bannerrr2,Angammal,Kumki2,
   Gevi,RetroImg,KadalReset,SnakeAndLader,Adipurshan,Ragut,Adiya,ComicCOverimg,InjiVellamPoster,RamayanaPoster,ComicPag0,
   ComicPag1,ComicPag2,ComicPag3,ComicPag4,ComicPag5,ComicPag6,ComicPag7,ScreenshotVP,ScreenshotAR,

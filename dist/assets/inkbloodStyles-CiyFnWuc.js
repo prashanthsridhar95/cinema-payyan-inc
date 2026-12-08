@@ -493,30 +493,17 @@ const e=`
           padding: 0; border: 0; background: none; cursor: pointer; display: block;
         }
         .ibs-iv-play .ibs-bts-img { object-position: center; }
-        .ibs-iv-play-btn {
-          position: absolute; top: 50%; left: 50%; z-index: 5;
-          transform: translate(-50%, -50%);
-          width: clamp(58px, 8vw, 84px); height: clamp(58px, 8vw, 84px);
-          border-radius: 50%;
-          background: rgba(14,10,4,0.72); backdrop-filter: blur(8px);
-          border: 1px solid rgba(253,224,71,0.6);
-          display: flex; align-items: center; justify-content: center;
-          transition: background 0.35s, transform 0.35s, border-color 0.35s;
+        .ibs-iv-play .ibs-bts-vignette { z-index: 2; pointer-events: none; }
+        /* hover: same as the other video cards — slight zoom + bottom scan strip */
+        .ibs-iv-play .ibs-bts-img { transition: transform 0.55s cubic-bezier(0.16,1,0.3,1); }
+        .ibs-iv-video:hover .ibs-iv-play .ibs-bts-img { transform: scale(1.04); }
+        .ibs-iv-scan {
+          position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+          background: linear-gradient(90deg, #32c5f4, #fde047);
+          transform: scaleX(0); transform-origin: left; z-index: 6;
+          transition: transform 0.4s cubic-bezier(0.77,0,0.18,1);
         }
-        .ibs-iv-play-btn svg { width: 34%; height: 34%; margin-left: 6%; fill: #fde047; transition: fill 0.35s; }
-        .ibs-iv-play:hover .ibs-iv-play-btn,
-        .ibs-iv-play:focus-visible .ibs-iv-play-btn {
-          background: #fde047; border-color: #fde047; transform: translate(-50%, -50%) scale(1.08);
-        }
-        .ibs-iv-play:hover .ibs-iv-play-btn svg,
-        .ibs-iv-play:focus-visible .ibs-iv-play-btn svg { fill: #000; }
-        .ibs-iv-play-label {
-          position: absolute; left: 50%; bottom: clamp(16px, 4%, 28px); z-index: 5;
-          transform: translateX(-50%);
-          font-family: 'Inter', sans-serif; font-size: clamp(0.5rem, 1.2vw, 0.62rem);
-          font-weight: 600; letter-spacing: 4px; text-transform: uppercase;
-          color: rgba(255,255,255,0.85); white-space: nowrap;
-        }
+        .ibs-iv-video:hover .ibs-iv-scan { transform: scaleX(1); }
         .ibs-iv-sheet { background: #0a0702; }
         .ibs-iv-sheet .ibs-comic-sheet-img { object-fit: cover; }
         .ibs-iv-title { font-size: clamp(2rem, 3.8vw, 3.4rem); }

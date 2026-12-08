@@ -19,7 +19,7 @@ const projects = [
     tag: "TRIBUTE",
     link: "https://youtu.be/OpIYkWJ_rws?si=T0gC2JCt6jA4vter",
     video: VideoAssets.vjPreviews[13],
-    poster: Images.FilmroleAbishake,
+    poster: Images.ChiyaanHostPoster,
     host: "@abishek_raaja",
     feature: "Vel Tech Lavaza 2K25",
     body: "@the_real_chiyaan operates on an unprecedented level of craft, often drawing comparisons to global icons like Christian Bale. His dedication to character transformation is significantly underrated, and he deserves the highest pedestal for his consistent efforts in elevating Tamil cinema to international standards.",

@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Images } from "./assets/assets";
 import { IBS_CSS } from "./inkbloodStyles";
 import { APPA_KUTTY_REEL } from "./promoData";
+import injiVellamPreview from "./assets/InjiVellamPreview.mp4"; // first 10s of the special, muted
 
 const INJI_VELLAM_YT_ID = "JBbqC0X4_wY";
 const INJI_VELLAM_YT_URL = `https://www.youtube.com/watch?v=${INJI_VELLAM_YT_ID}`;
@@ -31,7 +32,11 @@ const NP_CSS = `
 
 const NowPromoting: React.FC = () => {
   const [ivPlaying, setIvPlaying] = useState(false);
-  const [ivThumb, setIvThumb]     = useState(`https://i.ytimg.com/vi/${INJI_VELLAM_YT_ID}/maxresdefault.jpg`);
+  const ivThumb = `https://i.ytimg.com/vi/${INJI_VELLAM_YT_ID}/maxresdefault.jpg`;
+  // Hover preview — same as the other video cards: muted loop plays on hover, pauses on leave
+  const ivVideoRef = useRef<HTMLVideoElement>(null);
+  const onIvEnter = () => { const v = ivVideoRef.current; if (v) { v.muted = true; v.play().catch(() => {}); } };
+  const onIvLeave = () => { ivVideoRef.current?.pause(); };
 
   return (
     <>
@@ -90,7 +95,7 @@ const NowPromoting: React.FC = () => {
                   <span>THE SPECIAL</span>
                 </div>
               )}
-              <div className="ibs-bts-img-wrap ibs-iv-video">
+              <div className="ibs-bts-img-wrap ibs-iv-video" onMouseEnter={onIvEnter} onMouseLeave={onIvLeave}>
                 {ivPlaying ? (
                   <iframe
                     src={`https://www.youtube-nocookie.com/embed/${INJI_VELLAM_YT_ID}?autoplay=1&rel=0&playsinline=1`}
@@ -105,18 +110,19 @@ const NowPromoting: React.FC = () => {
                     onClick={() => setIvPlaying(true)}
                     aria-label="Play the Inji Vellam musical special"
                   >
-                    <img
-                      loading="lazy" decoding="async"
-                      src={ivThumb}
-                      onError={() => setIvThumb(`https://i.ytimg.com/vi/${INJI_VELLAM_YT_ID}/hqdefault.jpg`)}
-                      alt="Alexander Babu — Konjam Inji, Konjam Vellam, Naraya Music"
+                    <video
+                      ref={ivVideoRef}
+                      src={injiVellamPreview}
+                      poster={ivThumb}
                       className="ibs-bts-img"
+                      muted
+                      loop
+                      playsInline
+                      preload="none"
+                      aria-hidden="true"
                     />
                     <div className="ibs-bts-vignette" />
-                    <span className="ibs-iv-play-btn">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" /></svg>
-                    </span>
-                    <span className="ibs-iv-play-label">PLAY THE SPECIAL</span>
+                    <span className="ibs-iv-scan" />
                   </button>
                 )}
               </div>
