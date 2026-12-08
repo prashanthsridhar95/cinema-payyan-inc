@@ -1,5 +1,4 @@
 import logo from './cpincok.webp';
-import banner from './cinemapaiyanbanner.webp';
 import abishakeRaja from './abishakeRaja-Photoroom.webp';
 import stone from './ston-logo.webp';
 import Stone from './Stone.webp';
@@ -147,7 +146,7 @@ interface AssetStore {
 }
 
 export const Images: AssetStore = {
-  logo, banner, abishakeRaja, stone, Stone, startda, levelup, bigboss,Tseries,PotentialStudio,
+  logo, abishakeRaja, stone, Stone, startda, levelup, bigboss,Tseries,PotentialStudio,
   NutmegProduction,EtakiLogo,Srinivass,MaliMovieMAkers,Arupthangles,PenStudio, madras,
   abishakeimg1, abishakeraj3, mahaveeran, madrasMatniee, ptsir, coustdy,
   chitha, dear, Eraivan, stareda, Munai1, Munai2, Munai3, Munai4,

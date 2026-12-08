@@ -1,4 +1,4 @@
-import{_ as e,b as t,t as n,v as r}from"./proxy-CdVpldvJ.js";import{o as i}from"./index-BSIYYfvq.js";import{t as a}from"./inkbloodStyles-Dt6y6Btz.js";import{t as o}from"./promoData-XztEHFi7.js";var s=t(r(),1),c=e(),l=`JBbqC0X4_wY`,u=`https://www.youtube.com/watch?v=${l}`,d=`
+import{_ as e,b as t,t as n,v as r}from"./proxy-CdVpldvJ.js";import{t as i}from"./index-WHcScTsZ.js";import{t as a}from"./inkbloodStyles-Dt6y6Btz.js";import{t as o}from"./promoData-Ao2Ulq6X.js";var s=t(r(),1),c=e(),l=`JBbqC0X4_wY`,u=`https://www.youtube.com/watch?v=${l}`,d=`
   .np-section-title { margin-bottom: 0; }
   .np-intro {
     font-family: 'Inter', sans-serif; font-size: clamp(0.8rem, 1.2vw, 0.95rem);

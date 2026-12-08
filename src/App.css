@@ -225,53 +225,6 @@ header, nav, .prof-nav-item, .hero-container, .about-section,
   .gazette-cta { bottom: 14px; right: 14px; padding: 9px 14px; font-size: 0.75rem; max-width: 155px; }
 }
 
-/* =========================================================
-   CINEMA PAIYAN BANNER
-   ========================================================= */
-.container1 {
-  position: relative;
-  width: 100%;
-  height: 80vh;
-  overflow: hidden;
-  background-color: #000;
-}
-
-.container1::before,
-.container1::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 10px;
-  background-image: repeating-linear-gradient(90deg, #111 0px, #111 18px, transparent 18px, transparent 28px);
-  z-index: 10;
-}
-.container1::before { top: 0; }
-.container1::after  { bottom: 0; }
-
-.cinenaPaitanBanner {
-  position: absolute;
-  top: -15%;
-  left: 0;
-  width: 100%;
-  height: 130%;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  will-change: transform;
-  transform: translateY(calc(var(--scroll-offset) * 0.12));
-  transition: transform 0.1s ease-out;
-}
-
-@media (max-width: 1024px) {
-  .container1 { height: 60vh; }
-  .cinenaPaitanBanner { height: 120%; }
-}
-@media (max-width: 768px) {
-  .container1 { height: 50vh; }
-  .cinenaPaitanBanner { transform: translateY(calc(var(--scroll-offset) * 0.1)); height: 110%; }
-}
-
 /* ============================================
    CINEMAPAYYAN — WORK SECTION
    ============================================ */
