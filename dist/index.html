@@ -28,7 +28,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Fonts load without blocking first paint (text shows in fallback, then swaps) -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600;700;800;900&display=swap"></noscript>
     
     <style>
       /* Global reset to ensure fonts inherit properly across all browsers */
@@ -39,7 +42,7 @@
         -moz-osx-font-smoothing: grayscale;
       }
     </style>
-    <script type="module" crossorigin src="/assets/index-CrAGoCrL.js"></script>
+    <script type="module" crossorigin src="/assets/index-DfBr_71i.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/proxy-CdVpldvJ.js">
     <link rel="stylesheet" crossorigin href="/assets/index-BLzU1PJD.css">
   </head>

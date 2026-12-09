@@ -9,6 +9,7 @@ import {
 } from 'framer-motion';
 import { Images } from './assets/assets';
 import CampaignPortfolio from './CampaignPortfolio';
+import DorothyFeature from './DorothyFeature';
 
 const projects = [
   { id: 0,  img: Images.RamayanaPoster, title: "RAMAYANA"          },
@@ -439,6 +440,8 @@ const Work: React.FC = () => {
           </div>
           <span className="cp-hint-text">CINEMATIC VIEW&nbsp;•&nbsp;DRAG TO SHIFT</span>
         </div>
+
+        <DorothyFeature />
 
         <CampaignPortfolio />
 

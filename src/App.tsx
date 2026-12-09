@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import type { ReactNode } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Header from "./Header";
 import Hero from "./Hero";
@@ -24,8 +25,33 @@ const NowPromoting = lazy(() => import("./NowPromoting"));
 import SectionDivider from "./Sectiondivider";
 import CinemaNavigator from "./RotaryNavigator";
 
+/* Below-the-fold sections: each loads on its own (no single page-wide loading gate),
+   and only after the hero has painted, so they don't compete with it for bandwidth. */
+function Deferred({ show, children }: { show: boolean; children: ReactNode }) {
+  const placeholder = <div style={{ minHeight: "60vh", background: "#05080e" }} />;
+  if (!show) return placeholder;
+  return <Suspense fallback={placeholder}>{children}</Suspense>;
+}
+
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+  const [showRest, setShowRest] = useState<boolean>(false);
+
+  // Start loading the rest of the page once the hero is on screen and the browser is idle
+  useEffect(() => {
+    let idle: number | undefined;
+    let timer: number | undefined;
+    const go = () => setShowRest(true);
+    const raf = requestAnimationFrame(() => {
+      if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(go, { timeout: 800 });
+      else timer = window.setTimeout(go, 200);
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, []);
   const { scrollToSection, homeRef, aboutRef, workRef, contactRef, promotionsRef } = useScrollTo();
   const refs = { homeRef, aboutRef, workRef, contactRef, promotionsRef };
   const repoBasename = "/";
@@ -120,78 +146,78 @@ function App() {
               {/* ══ ABOUT ══ */}
               <SectionDivider variant="timecode" label="CUT TO — ABOUT" index={1} />
               <section id="about" ref={aboutRef}>
-                <About />
+                <Deferred show={showRest}><About /></Deferred>
               </section>
 
               {/* ══ CINEMA CHANNELS — VJ + Open Pannaa + RJ unified ══ */}
               <SectionDivider variant="filmstrip" label="CINEMA CHANNELS" />
               <section id="channels">
-                <CinemaChannels />
+                <Deferred show={showRest}><CinemaChannels /></Deferred>
               </section>
 
               {/* ══ HOST ══ */}
               <SectionDivider variant="scanline" label="HOST" />
               <section id="host">
-                <Host />
+                <Deferred show={showRest}><Host /></Deferred>
               </section>
 
               {/* ══ DIRECTOR ══ */}
               <SectionDivider variant="scanline" label="DIRECTOR" index={5} />
               <section id="director">
-                <Director />
+                <Deferred show={showRest}><Director /></Deferred>
               </section>
 
               {/* ══ CREATIVE PRODUCER ══ */}
               <SectionDivider variant="marquee" label="CINEMAPAYYAN • CREATIVE PRODUCER" />
               <section id="producer" ref={promotionsRef}>
-                <CreativeProducer />
+                <Deferred show={showRest}><CreativeProducer /></Deferred>
               </section>
 
               {/* ══ ACCELERATOR ══ */}
               <SectionDivider variant="timecode" label="THE ACCELERATOR" index={7} />
               <section id="accelerator">
-                <Accelerator />
+                <Deferred show={showRest}><Accelerator /></Deferred>
               </section>
 
               {/* ══ INKBLOOD & SHADOWS ══ */}
               <SectionDivider variant="reel" label="INKBLOOD & SHADOWS" />
               <section id="inkblood">
-                <InkbloodAndShadows />
+                <Deferred show={showRest}><InkbloodAndShadows /></Deferred>
               </section>
 
               {/* ══ SHORTS PROMOTION ══ */}
               <SectionDivider variant="scanline" label="SHORTS PROMOTION" index={11} />
               <section id="shorts">
-                <ShortsPromotion />
+                <Deferred show={showRest}><ShortsPromotion /></Deferred>
               </section>
 
               {/* ══ NOW PROMOTING ══ */}
               <SectionDivider variant="timecode" label="NOW PROMOTING" index={12} />
               <section id="now-promoting">
-                <NowPromoting />
+                <Deferred show={showRest}><NowPromoting /></Deferred>
               </section>
 
               {/* ══ FINISHED PROJECTS ══ */}
               <SectionDivider variant="filmstrip" label="FINISHED PROJECTS" />
               <section id="work" ref={workRef}>
-                <Work />
+                <Deferred show={showRest}><Work /></Deferred>
               </section>
 
               {/* ══ TIE-UP PARTNERS ══ */}
               <SectionDivider variant="slash" label="TIE-UP PARTNERS" index={9} />
               <section id="partners">
-                <ProductionLogo />
+                <Deferred show={showRest}><ProductionLogo /></Deferred>
               </section>
 
               {/* ══ CONTACT ══ */}
               <SectionDivider variant="timecode" label="BOOK A SESSION" index={13} />
               <section id="contact" ref={contactRef}>
-                <Contact />
+                <Deferred show={showRest}><Contact /></Deferred>
               </section>
 
               {/* ══ FOOTER ══ */}
               <SectionDivider variant="slash" label="FIN" index={14} />
-              <Footer />
+              <Deferred show={showRest}><Footer /></Deferred>
             </>
           }
         />

@@ -70,11 +70,11 @@ export default function Hero({ onScrollRequest }: HeroProps) {
       return () => clearTimeout(t0);
     }
 
-    const t1 = setTimeout(() => setGatePhase('exit'),    1100);
+    const t1 = setTimeout(() => setGatePhase('exit'),    600);
     const t2 = setTimeout(() => {
       setGatePhase('gone'); setReady(true); setCountOn(true);
       try { sessionStorage.setItem('cp-intro-seen', '1'); } catch { /* storage blocked */ }
-    }, 1600);
+    }, 950);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [prefersReducedMotion]);
 
@@ -259,7 +259,7 @@ export default function Hero({ onScrollRequest }: HeroProps) {
           width: 0; height: 2px;
           background: linear-gradient(90deg, #fde047, #32c5f4);
           margin: 20px auto;
-          animation: h3BarGrow 0.55s ease forwards 0.3s;
+          animation: h3BarGrow 0.35s ease forwards 0.12s;
         }
         @keyframes h3BarGrow { to { width: min(220px, 60vw); } }
 
@@ -670,13 +670,13 @@ export default function Hero({ onScrollRequest }: HeroProps) {
               ? { opacity: 0, y: -30, filter: 'blur(8px)' }
               : { opacity: 1, y: 0,   filter: 'blur(0px)' }
             }
-            transition={{ duration: 0.5, ease: [0.77,0,0.18,1] }}
+            transition={{ duration: 0.35, ease: [0.77,0,0.18,1] }}
           >
             <motion.p
               className="h3-gate-pre"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ delay: 0.03, duration: 0.3 }}
             >
               WELCOME TO
             </motion.p>
@@ -686,7 +686,7 @@ export default function Hero({ onScrollRequest }: HeroProps) {
                 className="h3-gate-word h3-gate-w1"
                 initial={{ y: '100%' }}
                 animate={{ y: 0 }}
-                transition={{ delay: 0.18, duration: 0.7, ease: [0.16,1,0.3,1] }}
+                transition={{ delay: 0.06, duration: 0.42, ease: [0.16,1,0.3,1] }}
               >
                 CINEMA
               </motion.span>
@@ -696,7 +696,7 @@ export default function Hero({ onScrollRequest }: HeroProps) {
                 className="h3-gate-word h3-gate-w2"
                 initial={{ y: '100%' }}
                 animate={{ y: 0 }}
-                transition={{ delay: 0.3, duration: 0.7, ease: [0.16,1,0.3,1] }}
+                transition={{ delay: 0.12, duration: 0.42, ease: [0.16,1,0.3,1] }}
               >
                 PAYYAN
               </motion.span>
@@ -708,7 +708,7 @@ export default function Hero({ onScrollRequest }: HeroProps) {
               className="h3-gate-sub"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.45 }}
+              transition={{ delay: 0.2, duration: 0.3 }}
             >
               PRODUCTIONS · INC · EST. 2023
             </motion.p>

@@ -1,4 +1,4 @@
-import{_ as e,b as t,t as n,v as r}from"./proxy-CdVpldvJ.js";import{t as i}from"./index-CrAGoCrL.js";import{a,i as o,r as s}from"./fa-C5hpfZ0L.js";var c=t(r(),1),l=e(),u=(0,c.forwardRef)((e,t)=>{let r=[i.bigboss,i.stone,i.levelup,i.startda,i.logo,i.madras];return(0,l.jsxs)(l.Fragment,{children:[(0,l.jsx)(`style`,{children:`
+import{_ as e,b as t,t as n,v as r}from"./proxy-CdVpldvJ.js";import{t as i}from"./index-DfBr_71i.js";import{a,i as o,r as s}from"./fa-C5hpfZ0L.js";var c=t(r(),1),l=e(),u=(0,c.forwardRef)((e,t)=>{let r=[i.bigboss,i.stone,i.levelup,i.startda,i.logo,i.madras];return(0,l.jsxs)(l.Fragment,{children:[(0,l.jsx)(`style`,{children:`
 
         .cp-ab-section {
           width: 100%;

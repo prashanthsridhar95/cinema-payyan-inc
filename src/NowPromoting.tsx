@@ -4,6 +4,7 @@ import { Images } from "./assets/assets";
 import { IBS_CSS } from "./inkbloodStyles";
 import { APPA_KUTTY_REEL } from "./promoData";
 import injiVellamPreview from "./assets/InjiVellamPreview.mp4"; // first 10s of the special, muted
+import ivThumb from "./assets/InjiVellamThumb.webp"; // YouTube thumbnail, re-encoded (231 KB → 63 KB)
 
 const INJI_VELLAM_YT_ID = "JBbqC0X4_wY";
 const INJI_VELLAM_YT_URL = `https://www.youtube.com/watch?v=${INJI_VELLAM_YT_ID}`;
@@ -32,7 +33,6 @@ const NP_CSS = `
 
 const NowPromoting: React.FC = () => {
   const [ivPlaying, setIvPlaying] = useState(false);
-  const ivThumb = `https://i.ytimg.com/vi/${INJI_VELLAM_YT_ID}/maxresdefault.jpg`;
   // Hover preview — same as the other video cards: muted loop plays on hover, pauses on leave
   const ivVideoRef = useRef<HTMLVideoElement>(null);
   const onIvEnter = () => { const v = ivVideoRef.current; if (v) { v.muted = true; v.play().catch(() => {}); } };
