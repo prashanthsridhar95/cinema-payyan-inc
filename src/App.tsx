@@ -33,6 +33,44 @@ function Deferred({ show, children }: { show: boolean; children: ReactNode }) {
   return <Suspense fallback={placeholder}>{children}</Suspense>;
 }
 
+/* Mobile spacing: tightens the stacked section padding and divider gaps on phones.
+   Spacing only (padding / margin / min-height): no colours, type or layout changes.
+   `html body` prefix outranks each component's own single-class rules. */
+const MOBILE_SPACING_CSS = `
+@media (max-width: 768px) {
+  html body .cp-ab-section,
+  html body .cc-section,
+  html body .hst-section,
+  html body .dir-section,
+  html body .cpcp-section,
+  html body .ibs-comic-section,
+  html body .ibs-sh-section,
+  html body .cp-work-section,
+  html body .cp-prod-section,
+  html body .cp-bk-section { padding-top: 36px; padding-bottom: 40px; }
+  html body .cp-sp-section { padding-top: 36px; }
+  html body .cp-slide-panel { padding-bottom: 32px; }
+
+  html body .cp-ab-section,
+  html body .cp-work-section,
+  html body .cp-bk-section { min-height: 0; }
+
+  html body .cc-panel { min-height: 0; }
+  html body .cpcp-cards-grid { margin-top: 28px; }
+
+  html body .acc-wrapper { padding-bottom: 36px; }
+  html body .acc-hero-parallax { padding-top: 44px; padding-bottom: 40px; min-height: 0; }
+  html body .acc-mission-hub { padding-top: 24px; padding-bottom: 32px; margin-bottom: 24px; }
+  html body .acc-legacy-reel { padding-top: 44px; padding-bottom: 44px; }
+  html body .acc-reel-title { margin-bottom: 28px; }
+
+  html body .ibs-iv-block { margin-bottom: 48px; }
+  html body .cp-work-shadow .ibs-sh-section { padding-top: 56px; padding-bottom: 0; }
+
+  html body .cp-ft-footer { padding-top: 48px; }
+}
+`;
+
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [showRest, setShowRest] = useState<boolean>(false);
@@ -67,6 +105,7 @@ function App() {
 
   return (
     <LenisScroller>
+      <style>{MOBILE_SPACING_CSS}</style>
       <Router basename={repoBasename}>
       <style>{`
         .fci-heading-block {

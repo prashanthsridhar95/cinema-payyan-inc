@@ -1,4 +1,4 @@
-import{_ as e,b as t,t as n,v as r}from"./proxy-CdVpldvJ.js";import{t as i}from"./index-oGqpiUht.js";import{t as a}from"./inkbloodStyles-CiyFnWuc.js";import{t as o}from"./promoData-ClM60OCu.js";var s=t(r(),1),c=`/assets/InjiVellamPreview-sZ3cHi9Y.mp4`,l=`/assets/InjiVellamThumb-C0oiUy6m.webp`,u=e(),d=`JBbqC0X4_wY`,f=`https://www.youtube.com/watch?v=${d}`,p=`
+import{_ as e,b as t,t as n,v as r}from"./proxy-CdVpldvJ.js";import{t as i}from"./index-By4UUbaS.js";import{t as a}from"./inkbloodStyles-CiyFnWuc.js";import{t as o}from"./promoData-CxXZqxxC.js";var s=t(r(),1),c=`/assets/InjiVellamPreview-sZ3cHi9Y.mp4`,l=`/assets/InjiVellamThumb-C0oiUy6m.webp`,u=e(),d=`JBbqC0X4_wY`,f=`https://www.youtube.com/watch?v=${d}`,p=`
   .np-section-title { margin-bottom: 0; }
   .np-intro {
     font-family: 'Inter', sans-serif; font-size: clamp(0.8rem, 1.2vw, 0.95rem);

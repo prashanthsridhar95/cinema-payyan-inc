@@ -1,4 +1,4 @@
-import{_ as e,b as t,t as n,v as r}from"./proxy-CdVpldvJ.js";import{s as i}from"./index-oGqpiUht.js";import{a,i as o,n as s,r as c}from"./fa-C5hpfZ0L.js";var l=t(r(),1),u=e(),d=()=>{let[e,t]=(0,l.useState)(!1),[r,d]=(0,l.useState)(!1),f=(0,l.useRef)(null),p=` • CINEMA PAYYAN • NOW BOOKING • `.repeat(20),m=`eb4aabc2-f58b-4521-a027-7295fa2c22e0`;return(0,u.jsxs)(u.Fragment,{children:[(0,u.jsx)(`style`,{children:`
+import{_ as e,b as t,t as n,v as r}from"./proxy-CdVpldvJ.js";import{s as i}from"./index-By4UUbaS.js";import{a,i as o,n as s,r as c}from"./fa-C5hpfZ0L.js";var l=t(r(),1),u=e(),d=()=>{let[e,t]=(0,l.useState)(!1),[r,d]=(0,l.useState)(!1),f=(0,l.useRef)(null),p=` • CINEMA PAYYAN • NOW BOOKING • `.repeat(20),m=`eb4aabc2-f58b-4521-a027-7295fa2c22e0`;return(0,u.jsxs)(u.Fragment,{children:[(0,u.jsx)(`style`,{children:`
 
         /* ═══════════════════════════════════════════
            BG: Deep Cinematic Amber-Black — #0c0800
