@@ -10,6 +10,7 @@ import {
 import { Images } from './assets/assets';
 import CampaignPortfolio from './CampaignPortfolio';
 import DorothyFeature from './DorothyFeature';
+import ShadowPromotion from './ShadowPromotion';
 
 const projects = [
   { id: 0,  img: Images.RamayanaPoster, title: "RAMAYANA"          },
@@ -83,6 +84,13 @@ const Work: React.FC = () => {
           flex-direction: column;
           justify-content: center;
           position: relative;
+        }
+
+        /* Shadow Promotion sits inside Finished Projects: blend into this section's background */
+        .cp-work-shadow { width: 100%; position: relative; z-index: 5; }
+        .cp-work-shadow .ibs-sh-section {
+          background: transparent;
+          padding-top: clamp(80px, 10vw, 120px); padding-bottom: 0;
         }
 
         /* Warm yellow glow — top right corner */
@@ -442,6 +450,9 @@ const Work: React.FC = () => {
         </div>
 
         <DorothyFeature />
+
+        {/* Second featured campaign: Maaveeran */}
+        <div className="cp-work-shadow"><ShadowPromotion /></div>
 
         <CampaignPortfolio />
 

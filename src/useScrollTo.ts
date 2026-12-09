@@ -8,10 +8,12 @@ export const useScrollTo = () => {
   const aboutRef = useRef<HTMLDivElement>(null);
   const workRef = useRef<HTMLDivElement>(null);
   const contactRef = useRef<HTMLDivElement>(null);
-  const promotionsRef = useRef<HTMLDivElement>(null);
+  const promotionsRef = useRef<HTMLDivElement>(null);   // ACT III — Promotions (Accelerator)
+  const productionsRef = useRef<HTMLDivElement>(null);  // ACT II — Productions (Director)
+  const originalsRef = useRef<HTMLDivElement>(null);    // ACT IV — Originals
 
   const refsByName: Record<string, RefObject<HTMLElement | null>> = {
-    homeRef, aboutRef, workRef, contactRef, promotionsRef,
+    homeRef, aboutRef, workRef, contactRef, promotionsRef, productionsRef, originalsRef,
   };
 
   const scrollToSection = (target: ScrollTarget) => {
@@ -29,6 +31,8 @@ export const useScrollTo = () => {
     aboutRef,
     workRef,
     contactRef,
-    promotionsRef
+    promotionsRef,
+    productionsRef,
+    originalsRef
   };
 };

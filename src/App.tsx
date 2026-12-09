@@ -19,7 +19,7 @@ const Host = lazy(() => import("./Host"));
 const Director = lazy(() => import("./Director"));
 const CreativeProducer = lazy(() => import("./CreativeProducer"));
 const Accelerator = lazy(() => import("./Accelerator"));
-const InkbloodAndShadows = lazy(() => import("./Inkbloodandshadows"));
+const Originals = lazy(() => import("./Originals"));
 const CinemaChannels = lazy(() => import("./Cinemachannels"));
 const NowPromoting = lazy(() => import("./NowPromoting"));
 import SectionDivider from "./Sectiondivider";
@@ -52,8 +52,8 @@ function App() {
       if (timer !== undefined) window.clearTimeout(timer);
     };
   }, []);
-  const { scrollToSection, homeRef, aboutRef, workRef, contactRef, promotionsRef } = useScrollTo();
-  const refs = { homeRef, aboutRef, workRef, contactRef, promotionsRef };
+  const { scrollToSection, homeRef, aboutRef, workRef, contactRef, promotionsRef, productionsRef, originalsRef } = useScrollTo();
+  const refs = { homeRef, aboutRef, workRef, contactRef, promotionsRef, productionsRef, originalsRef };
   const repoBasename = "/";
 
   useEffect(() => {
@@ -143,80 +143,73 @@ function App() {
                 <Hero onScrollRequest={handleScrollRequest} />
               </div>
 
-              {/* ══ ABOUT ══ */}
-              <SectionDivider variant="timecode" label="CUT TO — ABOUT" index={1} />
+              {/* ════════════ ACT I — THE FACE: Abishek on screen ════════════ */}
+              <SectionDivider variant="timecode" label="ACT I — THE FACE" index={1} />
               <section id="about" ref={aboutRef}>
                 <Deferred show={showRest}><About /></Deferred>
               </section>
 
-              {/* ══ CINEMA CHANNELS — VJ + Open Pannaa + RJ unified ══ */}
               <SectionDivider variant="filmstrip" label="CINEMA CHANNELS" />
               <section id="channels">
                 <Deferred show={showRest}><CinemaChannels /></Deferred>
               </section>
 
-              {/* ══ HOST ══ */}
-              <SectionDivider variant="scanline" label="HOST" />
+              <SectionDivider variant="scanline" label="HOST" index={3} />
               <section id="host">
                 <Deferred show={showRest}><Host /></Deferred>
               </section>
 
-              {/* ══ DIRECTOR ══ */}
-              <SectionDivider variant="scanline" label="DIRECTOR" index={5} />
+              {/* ════════════ ACT II — PRODUCTIONS: making films ════════════ */}
+              <div ref={productionsRef}><SectionDivider variant="timecode" label="ACT II — PRODUCTIONS" index={4} /></div>
               <section id="director">
                 <Deferred show={showRest}><Director /></Deferred>
               </section>
 
-              {/* ══ CREATIVE PRODUCER ══ */}
               <SectionDivider variant="marquee" label="CINEMAPAYYAN • CREATIVE PRODUCER" />
-              <section id="producer" ref={promotionsRef}>
+              <section id="producer">
                 <Deferred show={showRest}><CreativeProducer /></Deferred>
               </section>
 
-              {/* ══ ACCELERATOR ══ */}
-              <SectionDivider variant="timecode" label="THE ACCELERATOR" index={7} />
+              {/* ════════════ ACT III — PROMOTIONS: the agency ════════════ */}
+              <div ref={promotionsRef}><SectionDivider variant="timecode" label="ACT III — PROMOTIONS" index={6} /></div>
               <section id="accelerator">
                 <Deferred show={showRest}><Accelerator /></Deferred>
               </section>
 
-              {/* ══ INKBLOOD & SHADOWS ══ */}
-              <SectionDivider variant="reel" label="INKBLOOD & SHADOWS" />
-              <section id="inkblood">
-                <Deferred show={showRest}><InkbloodAndShadows /></Deferred>
-              </section>
-
-              {/* ══ SHORTS PROMOTION ══ */}
-              <SectionDivider variant="scanline" label="SHORTS PROMOTION" index={11} />
-              <section id="shorts">
-                <Deferred show={showRest}><ShortsPromotion /></Deferred>
-              </section>
-
-              {/* ══ NOW PROMOTING ══ */}
-              <SectionDivider variant="timecode" label="NOW PROMOTING" index={12} />
+              <SectionDivider variant="scanline" label="NOW PROMOTING" index={7} />
               <section id="now-promoting">
                 <Deferred show={showRest}><NowPromoting /></Deferred>
               </section>
 
-              {/* ══ FINISHED PROJECTS ══ */}
               <SectionDivider variant="filmstrip" label="FINISHED PROJECTS" />
               <section id="work" ref={workRef}>
                 <Deferred show={showRest}><Work /></Deferred>
               </section>
 
-              {/* ══ TIE-UP PARTNERS ══ */}
-              <SectionDivider variant="slash" label="TIE-UP PARTNERS" index={9} />
+              <SectionDivider variant="scanline" label="SHORTS PROMOTION" index={9} />
+              <section id="shorts">
+                <Deferred show={showRest}><ShortsPromotion /></Deferred>
+              </section>
+
+              <SectionDivider variant="slash" label="TIE-UP PARTNERS" index={10} />
               <section id="partners">
                 <Deferred show={showRest}><ProductionLogo /></Deferred>
               </section>
 
-              {/* ══ CONTACT ══ */}
-              <SectionDivider variant="timecode" label="BOOK A SESSION" index={13} />
+              {/* ════════════ ACT IV — ORIGINALS: Cinemapayyan's own IPs ════════════ */}
+              <div ref={originalsRef}><SectionDivider variant="timecode" label="ACT IV — ORIGINALS" index={11} /></div>
+              <section id="originals">
+                <Deferred show={showRest}><Originals /></Deferred>
+              </section>
+
+              {/* ════════════ FINALE ════════════ */}
+              <SectionDivider variant="slash" label="BOOK A SESSION" index={12} />
               <section id="contact" ref={contactRef}>
                 <Deferred show={showRest}><Contact /></Deferred>
               </section>
 
               {/* ══ FOOTER ══ */}
-              <SectionDivider variant="slash" label="FIN" index={14} />
+              <SectionDivider variant="slash" label="FIN" index={13} />
               <Deferred show={showRest}><Footer /></Deferred>
             </>
           }

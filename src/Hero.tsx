@@ -24,12 +24,13 @@ function useCounter(target: number, ms = 1600, active = false) {
 }
 
 const BRANCHES = [
-  { title: 'PROMOTIONS',  isScroll: true,  key: 'workRef',       path: '#work'       },
-  { title: 'PRODUCTIONS', isScroll: true,  key: 'promotionsRef', path: '#promotions' },
-  { title: 'MUNAI',       isScroll: false, key: '',              path: '/munai'       },
+  { title: 'PROMOTIONS',  isScroll: true,  key: 'promotionsRef',  path: '#accelerator' }, // ACT III
+  { title: 'PRODUCTIONS', isScroll: true,  key: 'productionsRef', path: '#director'    }, // ACT II
+  { title: 'MUNAI',       isScroll: true,  key: 'originalsRef',   path: '#originals'   }, // ACT IV (Munai teaser → /munai)
 ];
 
-const TICKER_WORDS = ['CINEMA','PRODUCTION','STORYTELLING','DIRECTION','PROMOTIONS','HOST','FILM CRITIC','SHORTS','ORIGINALS'];
+// In act order: The Face → Productions → Promotions → Originals
+const TICKER_WORDS = ['CINEMA','FILM CRITIC','HOST','DIRECTION','PRODUCTION','PROMOTIONS','SHORTS','ORIGINALS','STORYTELLING'];
 
 export default function Hero({ onScrollRequest }: HeroProps) {
   const [gatePhase, setGatePhase] = useState<'visible'|'exit'|'gone'>('visible');

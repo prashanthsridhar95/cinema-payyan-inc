@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, useCallback } from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
 interface CinemaNavigatorProps {
@@ -8,6 +8,8 @@ interface CinemaNavigatorProps {
     workRef?: React.RefObject<HTMLElement | null>;
     promotionsRef?: React.RefObject<HTMLElement | null>;
     contactRef?: React.RefObject<HTMLElement | null>;
+    productionsRef?: React.RefObject<HTMLElement | null>;
+    originalsRef?: React.RefObject<HTMLElement | null>;
   };
 }
 
@@ -17,23 +19,25 @@ type Section = {
   sub: string;
   ref: keyof CinemaNavigatorProps['refs'] | null;
   route: string | null;
+  act?: string;   // first section of an act carries the act name (drawer group header)
 };
 
-/* ── Sections — matches App.tsx order exactly ── */
+/* ── Sections — matches App.tsx order exactly (grouped into four acts) ── */
 const SECTIONS: Section[] = [
-  { id: "home",        label: "HOME",              sub: "WELCOME",           ref: "homeRef",      route: null        },
-  { id: "about",       label: "ABOUT",             sub: "IDENTITY",          ref: "aboutRef",     route: null        },
-  { id: "channels",    label: "CINEMA CHANNELS",   sub: "VJ · FILM · RJ",   ref: null,           route: null        },
-  { id: "host",        label: "HOST",              sub: "ON STAGE",          ref: null,           route: null        },
-  { id: "director",    label: "DIRECTOR",          sub: "BEHIND LENS",       ref: null,           route: null        },
-  { id: "producer",    label: "CREATIVE PRODUCER", sub: "BACKING THE RIGHT", ref: "promotionsRef",route: null        },
-  { id: "accelerator", label: "ACCELERATOR",       sub: "INDUSTRY LINKS",    ref: null,           route: null        },
-  { id: "inkblood",    label: "INKBLOOD",          sub: "BTS COMIC",         ref: null,           route: null        },
-  { id: "shorts",      label: "SHORTS",            sub: "PROMOTIONS",        ref: null,           route: null        },
-  { id: "now-promoting", label: "NOW PROMOTING",  sub: "INJI VELLAM · APPA KUTTY", ref: null,     route: null        },
-  { id: "work",        label: "FINISHED PROJECTS", sub: "PORTFOLIO",         ref: "workRef",      route: null        },
-  { id: "contact",     label: "CONTACT",           sub: "BOOK A SESSION",    ref: "contactRef",   route: null        },
-  { id: "munai",       label: "MUNAI",             sub: "ORIGINALS",         ref: null,           route: "/munai"    },
+  { id: "home",          label: "HOME",              sub: "WELCOME",                  ref: "homeRef",      route: null },
+  { id: "about",         label: "ABOUT",             sub: "IDENTITY",                 ref: "aboutRef",     route: null, act: "ACT I · THE FACE" },
+  { id: "channels",      label: "CINEMA CHANNELS",   sub: "VJ · FILM · RJ",           ref: null,           route: null },
+  { id: "host",          label: "HOST",              sub: "ON STAGE",                 ref: null,           route: null },
+  { id: "director",      label: "DIRECTOR",          sub: "BEHIND LENS",              ref: null,           route: null, act: "ACT II · PRODUCTIONS" },
+  { id: "producer",      label: "CREATIVE PRODUCER", sub: "BACKING THE RIGHT",        ref: null,           route: null },
+  { id: "accelerator",   label: "ACCELERATOR",       sub: "INDUSTRY LINKS",           ref: null,           route: null, act: "ACT III · PROMOTIONS" },
+  { id: "now-promoting", label: "NOW PROMOTING",     sub: "INJI VELLAM · APPA KUTTY", ref: null,           route: null },
+  { id: "work",          label: "FINISHED PROJECTS", sub: "PORTFOLIO",                ref: "workRef",      route: null },
+  { id: "shorts",        label: "SHORTS",            sub: "PROMOTIONS",               ref: null,           route: null },
+  { id: "partners",      label: "TIE-UP PARTNERS",   sub: "COLLABORATIONS",           ref: null,           route: null },
+  { id: "originals",     label: "ORIGINALS",         sub: "BTS COMIC · MUNAI",        ref: null,           route: null, act: "ACT IV · ORIGINALS" },
+  { id: "contact",       label: "CONTACT",           sub: "BOOK A SESSION",           ref: "contactRef",   route: null, act: "FINALE" },
+  { id: "munai",         label: "MUNAI",             sub: "WRITERS' ROOM",            ref: null,           route: "/munai" },
 ];
 
 export default function CinemaNavigator({ refs }: CinemaNavigatorProps) {
@@ -432,6 +436,8 @@ export default function CinemaNavigator({ refs }: CinemaNavigatorProps) {
         .cnav-drawer-title span { color: #fde047; }
 
         .cnav-drawer-list { display: flex; flex-direction: column; gap: 0; }
+        .cnav-drawer-act { display: block; margin: 18px 0 2px; color: rgba(253,224,71,0.55) !important; }
+        .cnav-item.cnav-act-start { margin-top: 6px; }
 
         .cnav-drawer-item {
           display: flex;
@@ -548,7 +554,7 @@ export default function CinemaNavigator({ refs }: CinemaNavigatorProps) {
                 role="button"
                 tabIndex={0}
                 aria-current={isActive ? "true" : undefined}
-                className={`cnav-item${isActive ? " cnav-active" : ""}`}
+                className={`cnav-item${isActive ? " cnav-active" : ""}${sec.act ? " cnav-act-start" : ""}`}
                 onClick={() => scrollTo(sec)}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); scrollTo(sec); } }}
                 title={sec.label}
@@ -624,8 +630,9 @@ export default function CinemaNavigator({ refs }: CinemaNavigatorProps) {
           {SECTIONS.map((sec, i) => {
             const isActive = !isMunai ? activeIdx === i : sec.id === "munai";
             return (
+              <React.Fragment key={sec.id}>
+              {sec.act && <span className="cnav-drawer-sub cnav-drawer-act">{sec.act}</span>}
               <div
-                key={sec.id}
                 role="button"
                 tabIndex={0}
                 aria-current={isActive ? "true" : undefined}
@@ -645,6 +652,7 @@ export default function CinemaNavigator({ refs }: CinemaNavigatorProps) {
                   <span className="cnav-drawer-sub">{sec.sub}</span>
                 </div>
               </div>
+              </React.Fragment>
             );
           })}
         </div>

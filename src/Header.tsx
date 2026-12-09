@@ -8,6 +8,9 @@ interface HeaderProps {
     aboutRef:   React.RefObject<HTMLDivElement | null>;
     workRef:    React.RefObject<HTMLDivElement | null>;
     contactRef: React.RefObject<HTMLDivElement | null>;
+    productionsRef: React.RefObject<HTMLDivElement | null>;
+    promotionsRef:  React.RefObject<HTMLDivElement | null>;
+    originalsRef:   React.RefObject<HTMLDivElement | null>;
   };
   isMenuOpen:    boolean;
   setIsMenuOpen: (open: boolean) => void;
@@ -27,35 +30,48 @@ function Header({ onScrollRequest, refs, isMenuOpen, setIsMenuOpen }: HeaderProp
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
 
+  // Highlight the nav item for the act currently on screen (several sections share one act)
   useEffect(() => {
+    const ACT_OF: Record<string, string> = {
+      home: 'HOME',
+      about: 'ABOUT', channels: 'ABOUT', host: 'ABOUT',
+      director: 'PRODUCTIONS', producer: 'PRODUCTIONS',
+      accelerator: 'PROMOTIONS', 'now-promoting': 'PROMOTIONS', work: 'PROMOTIONS', shorts: 'PROMOTIONS', partners: 'PROMOTIONS',
+      originals: 'ORIGINALS',
+      contact: 'CONTACT',
+    };
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const id = entry.target.getAttribute('id');
-            if (id) setActive(id.toUpperCase());
+            const act = ACT_OF[entry.target.getAttribute('id') ?? ''];
+            if (act) setActive(act);
           }
         });
       },
       { root: null, rootMargin: '-40% 0px -40% 0px', threshold: 0 }
     );
 
-    const allRefs = [refs.homeRef, refs.aboutRef, refs.workRef, refs.contactRef];
-    allRefs.forEach((r) => { if (r.current) observer.observe(r.current); });
+    const els = Object.keys(ACT_OF)
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el);
+    els.forEach((el) => observer.observe(el));
 
     const onScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener('scroll', onScroll);
 
     return () => {
       window.removeEventListener('scroll', onScroll);
-      allRefs.forEach((r) => { if (r.current) observer.unobserve(r.current); });
+      observer.disconnect();
     };
   }, [refs]);
 
   const navItems = [
     { label: 'HOME',    ref: refs.homeRef    },
     { label: 'ABOUT',   ref: refs.aboutRef   },
-    { label: 'WORK',    ref: refs.workRef    },
+    { label: 'PRODUCTIONS', ref: refs.productionsRef },
+    { label: 'PROMOTIONS',  ref: refs.promotionsRef  },
+    { label: 'ORIGINALS',   ref: refs.originalsRef   },
     { label: 'CONTACT', ref: refs.contactRef },
   ];
 
