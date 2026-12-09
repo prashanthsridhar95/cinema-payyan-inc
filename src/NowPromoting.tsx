@@ -5,6 +5,7 @@ import { IBS_CSS } from "./inkbloodStyles";
 import { APPA_KUTTY_REEL } from "./promoData";
 import injiVellamPreview from "./assets/InjiVellamPreview.mp4"; // first 10s of the special, muted
 import ivThumb from "./assets/InjiVellamThumb.webp"; // YouTube thumbnail, re-encoded (231 KB → 63 KB)
+import appaKuttyPreview from "./assets/AppaKuttyPreview.mp4"; // first 10s of the reel, letterbox cropped, muted
 
 const INJI_VELLAM_YT_ID = "JBbqC0X4_wY";
 const INJI_VELLAM_YT_URL = `https://www.youtube.com/watch?v=${INJI_VELLAM_YT_ID}`;
@@ -22,7 +23,8 @@ const NP_CSS = `
   .np-cover-wrap { aspect-ratio: 640/268 !important; }
   .np-grid-wide { grid-template-columns: 1.3fr 1fr !important; }
   @media (max-width: 900px) { .np-grid-wide { grid-template-columns: 1fr !important; } }
-  .np-cover-wrap .ibs-bts-img { object-position: center; }
+  .np-cover-wrap .ibs-bts-img { object-position: center; display: block; }
+  .np-cover-link:hover .ibs-iv-scan { transform: scaleX(1); }
   .np-status {
     position: absolute; bottom: 14px; right: 14px; z-index: 11;
     font-family: 'Bebas Neue', sans-serif; font-size: 0.85rem; letter-spacing: 3px;
@@ -37,6 +39,9 @@ const NowPromoting: React.FC = () => {
   const ivVideoRef = useRef<HTMLVideoElement>(null);
   const onIvEnter = () => { const v = ivVideoRef.current; if (v) { v.muted = true; v.play().catch(() => {}); } };
   const onIvLeave = () => { ivVideoRef.current?.pause(); };
+  const akVideoRef = useRef<HTMLVideoElement>(null);
+  const onAkEnter = () => { const v = akVideoRef.current; if (v) { v.muted = true; v.play().catch(() => {}); } };
+  const onAkLeave = () => { akVideoRef.current?.pause(); };
 
   return (
     <>
@@ -211,18 +216,23 @@ const NowPromoting: React.FC = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Watch the Appa Kutty reel on Instagram"
+                  onMouseEnter={onAkEnter}
+                  onMouseLeave={onAkLeave}
                 >
                   <div className="ibs-bts-badge">
                     <div className="ibs-bts-badge-dot" />
                     <span>THE REEL</span>
                   </div>
                   <div className="ibs-bts-img-wrap np-cover-wrap">
-                    <img
-                      loading="lazy" decoding="async"
-                      src={APPA_KUTTY_REEL.img}
-                      alt="Vijay Antony in the Appa Kutty promo reel"
+                    <video
+                      ref={akVideoRef}
+                      src={appaKuttyPreview}
+                      poster={APPA_KUTTY_REEL.img}
                       className="ibs-bts-img"
+                      aria-label="Vijay Antony in the Appa Kutty promo reel"
+                      muted loop playsInline preload="none"
                     />
+                    <span className="ibs-iv-scan" />
                   </div>
                   <span className="np-status">RELEASED</span>
                   <div className="ibs-bts-corner ibs-bts-corner-tl" />
