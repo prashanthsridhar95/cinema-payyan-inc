@@ -6,6 +6,7 @@ import { APPA_KUTTY_REEL } from "./promoData";
 import injiVellamPreview from "./assets/InjiVellamPreview.mp4"; // first 10s of the special, muted
 import ivThumb from "./assets/InjiVellamThumb.webp"; // YouTube thumbnail, re-encoded (231 KB → 63 KB)
 import appaKuttyPreview from "./assets/AppaKuttyPreview.mp4"; // first 10s of the reel, letterbox cropped, muted
+import akPoster from "./assets/AppaKuttyPoster.webp"; // clean frame from the reel (no baked-in play icon)
 
 const INJI_VELLAM_YT_ID = "JBbqC0X4_wY";
 const INJI_VELLAM_YT_URL = `https://www.youtube.com/watch?v=${INJI_VELLAM_YT_ID}`;
@@ -227,7 +228,7 @@ const NowPromoting: React.FC = () => {
                     <video
                       ref={akVideoRef}
                       src={appaKuttyPreview}
-                      poster={APPA_KUTTY_REEL.img}
+                      poster={akPoster}
                       className="ibs-bts-img"
                       aria-label="Vijay Antony in the Appa Kutty promo reel"
                       muted loop playsInline preload="none"
