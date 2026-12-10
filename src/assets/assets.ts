@@ -207,3 +207,13 @@ export const VideoAssets = {
   criticMain: "/videos/critic-review.mp4",
   producerReel: "/videos/production-showreel.mp4"
 };
+/* Poster frame for each preview video (src/assets/videoPosters/<video name>.webp).
+   Phones in low-power / data-saver mode often refuse to autoplay; without a poster
+   those videos render as empty dark boxes. Keyed by the built video URL. */
+const videoUrls = import.meta.glob('./*.mp4', { eager: true, import: 'default' }) as Record<string, string>;
+const posterUrls = import.meta.glob('./videoPosters/*.webp', { eager: true, import: 'default' }) as Record<string, string>;
+export const VIDEO_POSTERS: Record<string, string> = {};
+for (const [path, url] of Object.entries(videoUrls)) {
+  const poster = posterUrls[`./videoPosters/${path.slice(2, -4)}.webp`];
+  if (poster) VIDEO_POSTERS[url] = poster;
+}

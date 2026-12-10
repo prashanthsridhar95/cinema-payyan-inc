@@ -10,7 +10,7 @@ const ScrollReveal: React.FC<{ children: React.ReactNode; delay?: number; classN
   children, delay = 0, className = "",
 }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: false, margin: "-10% 0px -10% 0px" });
+  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   return (
     <motion.div ref={ref} className={className}
       initial={{ opacity: 0, y: 32 }}
