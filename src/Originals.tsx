@@ -56,9 +56,6 @@ const SquareTable: React.FC = () => {
               Creative direction by <strong>Abishek Raaja</strong> · Video team Vicky PS, Sathish
               Rajapandi, Rajkamal, Vijesh PS · Edit Sujin
             </p>
-            <p className="ibs-sh-body">
-              <em>Part 1</em> · Sony Music South · Aug 29, 2026 · nearly 2M views
-            </p>
             <a href={SQUARE_TABLE_URL} target="_blank" rel="noreferrer" className="ibs-sh-cta">
               <span>WATCH ON YOUTUBE</span>
             </a>

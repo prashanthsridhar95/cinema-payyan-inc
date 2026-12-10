@@ -1,4 +1,4 @@
-import{_ as e,b as t,t as n,v as r}from"./proxy-CdVpldvJ.js";import{t as i}from"./index-Dr6PYFOu.js";import{t as a}from"./inkbloodStyles-CiyFnWuc.js";import{t as o}from"./promoData-CqeT7D0o.js";var s=t(r(),1),c=`/assets/InjiVellamPreview-sZ3cHi9Y.mp4`,l=`/assets/InjiVellamThumb-C0oiUy6m.webp`,u=`/assets/AppaKuttyPreview-CIguEzWP.mp4`,d=`/assets/AppaKuttyPoster-BRMftP6Q.webp`,f=e(),p=`JBbqC0X4_wY`,m=`https://www.youtube.com/watch?v=${p}`,h=`
+import{_ as e,b as t,t as n,v as r}from"./proxy-CdVpldvJ.js";import{t as i}from"./index-BV5sz0za.js";import{t as a}from"./inkbloodStyles-CiyFnWuc.js";import{t as o}from"./promoData-DLFA6I4x.js";var s=t(r(),1),c=`/assets/InjiVellamPreview-sZ3cHi9Y.mp4`,l=`/assets/InjiVellamThumb-C0oiUy6m.webp`,u=`/assets/AppaKuttyPreview-CIguEzWP.mp4`,d=`/assets/AppaKuttyPoster-BRMftP6Q.webp`,f=e(),p=`JBbqC0X4_wY`,m=`https://www.youtube.com/watch?v=${p}`,h=`
   .np-section-title { margin-bottom: 0; }
   .np-intro {
     font-family: 'Inter', sans-serif; font-size: clamp(0.8rem, 1.2vw, 0.95rem);
