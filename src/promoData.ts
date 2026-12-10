@@ -85,7 +85,6 @@ export const CAMPAIGNS: Campaign[] = [
     credits: "Directed by P.S. Mithran · Starring Karthi",
     reels: [
       { id: "DbUvO5jix5H", title: "First-Ever PSA Tie-Up", note: "Calling the shots for Karthi, with Prince Pictures and PVR Cinemas", date: "Jul 27, 2026", img: cover("sardar2_DbUvO5jix5H"), href: ig("DbUvO5jix5H"), kind: "reel" },
-      { id: "Dcq27JuPKYN", title: "Sardar 2 Square Table", note: "Creative direction by Abishek Raaja", date: "Aug 30, 2026", img: cover("sardar2_Dcq27JuPKYN"), href: ig("Dcq27JuPKYN"), kind: "reel" },
       { id: "DcyeRx1Bq0x", title: "Campus Tour: Perambalur", note: "Sardar 2 promotion at DS University", date: "Sep 2, 2026", img: cover("sardar2_DcyeRx1Bq0x"), href: ig("DcyeRx1Bq0x"), kind: "reel" },
       { id: "Dc5tesGT3z5", title: "Concept to Screen", note: "Conceptualised, directed and produced by Abishek Raaja", date: "Sep 5, 2026", img: cover("sardar2_Dc5tesGT3z5"), href: ig("Dc5tesGT3z5"), kind: "reel" },
     ],

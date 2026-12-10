@@ -35,7 +35,7 @@ const SECTIONS: Section[] = [
   { id: "work",          label: "FINISHED PROJECTS", sub: "PORTFOLIO",                ref: "workRef",      route: null },
   { id: "shorts",        label: "SHORTS",            sub: "PROMOTIONS",               ref: null,           route: null },
   { id: "partners",      label: "TIE-UP PARTNERS",   sub: "COLLABORATIONS",           ref: null,           route: null },
-  { id: "originals",     label: "ORIGINALS",         sub: "BTS COMIC · MUNAI",        ref: null,           route: null, act: "ACT IV · ORIGINALS" },
+  { id: "originals",     label: "ORIGINALS",         sub: "COMIC · SQUARE TABLE · MUNAI",       ref: null,           route: null, act: "ACT IV · ORIGINALS" },
   { id: "contact",       label: "CONTACT",           sub: "BOOK A SESSION",           ref: "contactRef",   route: null, act: "FINALE" },
   { id: "munai",         label: "MUNAI",             sub: "WRITERS' ROOM",            ref: null,           route: "/munai" },
 ];
